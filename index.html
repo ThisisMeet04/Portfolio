@@ -7,13 +7,13 @@
 <meta name="description" content="Meet Sagar: Computer Science student at Brock University building reinforcement learning agents, LLM defences and honest ML evaluations.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
 <header class="nav band" style="padding-block:0"><div class="wrap">
  <a class="logo" href="index.html"><i></i>Meet Sagar</a>
- <nav class="links" aria-label="Pages"><a href="index.html" aria-current="page">Home</a><a href="index.html#work">Projects</a><a href="projects/connect6.html">Play</a><a href="about.html">About</a><a href="#contact">Contact</a></nav>
+ <nav class="links" aria-label="Pages"><a href="index.html" aria-current="page">Home</a><a href="index.html#work">Projects</a><a href="connect6.html">Play</a><a href="about.html">About</a><a href="#contact">Contact</a></nav>
  <a class="btn hot" href="resume.pdf">Resume</a>
 </div></header>
 
@@ -58,7 +58,7 @@
  <div class="bgword" aria-hidden="true">Portfolio</div>
  <div class="halo" aria-hidden="true"></div>
  <div class="me" id="me">
-  <img src="img/meet.webp" alt="Meet Sagar" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+  <img src="meet.webp" alt="Meet Sagar" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
   <div class="ph" hidden aria-hidden="true"><svg viewBox="0 0 400 500"><defs><linearGradient id="phg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a25"/><stop offset="1" stop-color="#1d1816" stop-opacity="0"/></linearGradient></defs><circle cx="200" cy="170" r="88" fill="url(#phg)"/><path d="M40 500c0-120 70-200 160-200s160 80 160 200z" fill="url(#phg)"/><text x="200" y="180" text-anchor="middle" fill="#b3a79f" font-family="Instrument Sans,sans-serif" font-size="18">your photo</text><text x="200" y="204" text-anchor="middle" fill="#b3a79f" font-family="Instrument Sans,sans-serif" font-size="13">img/meet.webp</text></svg></div>
  </div>
  <div class="wrap inner">
@@ -116,7 +116,7 @@
   <div class="step rise"><span class="yr">2023</span><h3>Started at Brock</h3><p>Honours BSc in Computer Science. Reinforcement learning, AI, ethics in AI, operating systems, algorithms and software engineering.</p></div>
   <div class="step rise"><span class="yr">2025</span><h3>Networking the hard way</h3><p>A multiplayer game over raw Java sockets, with my own parser for fixed 760-character frames and full state sync. Then a co-op term at the Ontario Public Service, working with release and service-design teams.</p></div>
   <div class="step rise"><span class="yr">2026</span><h3>Algorithms that earn their results</h3><p>A genetic algorithm for the travelling salesman, then a fairness-aware classifier that cut bias gaps by 70–95% for under two points of accuracy.</p></div>
-  <div class="step rise"><span class="yr">Now</span><h3>Agents and their attackers</h3><p>Self-play deep RL for Connect 6, and a finished defence that keeps an LLM assistant useful while hidden instructions try to hijack it.</p><div class="row"><a class="btn" href="projects/prompt-injection.html">See the defence</a></div></div>
+  <div class="step rise"><span class="yr">Now</span><h3>Agents and their attackers</h3><p>Self-play deep RL for Connect 6, and a finished defence that keeps an LLM assistant useful while hidden instructions try to hijack it.</p><div class="row"><a class="btn" href="prompt-injection.html">See the defence</a></div></div>
  </div>
 </section>
 
@@ -130,23 +130,23 @@
   <div class="workhead"><div><h2>Checkpoints</h2><p class="lede" style="margin-top:10px">Every project has its own page with a demo that runs in your browser. Scroll sideways.</p></div>
    <div class="railnav" data-rail="rail"><button data-dir="-1" aria-label="Previous project">←</button><button data-dir="1" aria-label="Next project">→</button></div></div>
   <div class="rail" id="rail" tabindex="0" aria-label="Projects">
-   <a class="tile" href="projects/prompt-injection.html">
+   <a class="tile" href="prompt-injection.html">
     <div class="art"><svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="g1"><stop offset="0" stop-color="#ff4a1c" stop-opacity=".5"/><stop offset="1" stop-color="#ff4a1c" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="95" r="120" fill="url(#g1)"/><path d="M200 30l60 24v40c0 38-26 62-60 74-34-12-60-36-60-74V54z" fill="#1d1816" stroke="#ff4a1c" stroke-width="4"/><path d="M176 98l18 18 34-38" fill="none" stroke="#f6efe9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><g fill="#f6efe9" opacity=".35"><rect x="24" y="40" width="80" height="8" rx="4"/><rect x="24" y="60" width="60" height="8" rx="4"/><rect x="300" y="120" width="76" height="8" rx="4"/><rect x="310" y="140" width="56" height="8" rx="4"/></g></svg></div>
     <div class="tags"><span>LLM agents</span><span>Security</span><span>AgentDojo</span><span>Completed</span></div>
     <h3>Prompt-injection defence</h3><p>An assistant that reads documents, and a defence that stops hidden instructions without blocking real work.</p><span class="go">Try the attack lab →</span></a>
-   <a class="tile" href="projects/connect6.html">
+   <a class="tile" href="connect6.html">
     <div class="art"><svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="0" y="0" width="400" height="190" fill="#ff4a1c"/><g stroke="#3a120a" stroke-opacity=".5"><path d="M20 0v190M60 0v190M100 0v190M140 0v190M180 0v190M220 0v190M260 0v190M300 0v190M340 0v190M380 0v190M0 15h400M0 55h400M0 95h400M0 135h400M0 175h400"/></g><g><circle cx="140" cy="95" r="16" fill="#15100e"/><circle cx="180" cy="95" r="16" fill="#15100e"/><circle cx="220" cy="95" r="16" fill="#15100e"/><circle cx="260" cy="95" r="16" fill="#15100e"/><circle cx="180" cy="55" r="16" fill="#f6efe9"/><circle cx="220" cy="135" r="16" fill="#f6efe9"/><circle cx="300" cy="95" r="16" fill="#f6efe9"/></g></svg></div>
     <div class="tags"><span>Deep RL</span><span>PPO</span><span>Self-play</span><span>In progress</span></div>
     <h3>Connect 6 agents</h3><p>Self-play actor-critic agents compared across PPO, A2C and a GRPO-style method. Play the current agent.</p><span class="go">Play the agent →</span></a>
-   <a class="tile" href="projects/fairness.html">
+   <a class="tile" href="fairness.html">
     <div class="art"><svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M20 170C80 170 100 50 150 50s80 120 140 120" fill="#ff4a1c" fill-opacity=".85"/><path d="M90 170c60 0 80-110 130-110s70 110 160 110" fill="#f6efe9" fill-opacity=".55"/><path d="M20 170h360" stroke="#b3a79f"/></svg></div>
     <div class="tags"><span>Responsible AI</span><span>Optimisation</span><span>Python</span></div>
     <h3>Fairness-aware classifier</h3><p>A penalised logistic regression that cut fairness gaps by 70–95%. Drag the penalty and watch the trade-off.</p><span class="go">Open the demo →</span></a>
-   <a class="tile" href="projects/tsp.html">
+   <a class="tile" href="tsp.html">
     <div class="art"><svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M40 60L110 30 190 50 260 20 350 55 330 120 250 160 170 140 90 165 50 120Z" fill="none" stroke="#ff4a1c" stroke-width="4" stroke-linejoin="round"/><g fill="#f6efe9"><circle cx="40" cy="60" r="6"/><circle cx="110" cy="30" r="6"/><circle cx="190" cy="50" r="6"/><circle cx="260" cy="20" r="6"/><circle cx="350" cy="55" r="6"/><circle cx="330" cy="120" r="6"/><circle cx="250" cy="160" r="6"/><circle cx="170" cy="140" r="6"/><circle cx="90" cy="165" r="6"/><circle cx="50" cy="120" r="6"/></g></svg></div>
     <div class="tags"><span>Evolutionary</span><span>Optimisation</span><span>Python</span></div>
     <h3>Genetic algorithm for TSP</h3><p>Tournament selection, Uniform Order Crossover and elitism. Tune it live and watch the convergence curve.</p><span class="go">Run the evolution →</span></a>
-   <a class="tile" href="projects/network-game.html">
+   <a class="tile" href="network-game.html">
     <div class="art"><svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="30" y="60" width="80" height="70" rx="12" fill="#1d1816" stroke="#f6efe9" stroke-width="3"/><rect x="290" y="60" width="80" height="70" rx="12" fill="#1d1816" stroke="#f6efe9" stroke-width="3"/><rect x="160" y="40" width="80" height="110" rx="12" fill="#ff4a1c"/><g fill="#ff4a1c"><rect x="120" y="88" width="16" height="12" rx="3"/><rect x="264" y="88" width="16" height="12" rx="3"/></g><path d="M110 95h50M240 95h50" stroke="#b3a79f" stroke-dasharray="6 6" stroke-width="3"/></svg></div>
     <div class="tags"><span>Java</span><span>Sockets</span><span>Systems</span></div>
     <h3>Networked game</h3><p>Two clients, one server, fixed-size frames. A live simulation of the sync protocol over a lossy link.</p><span class="go">Open the simulation →</span></a>
@@ -183,9 +183,9 @@
 <footer class="band"><div class="wrap"><span>© 2026 Meet Sagar</span><span>Hand-built, hosted on GitHub Pages</span></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="js/c6.js"></script>
-<script src="js/hero3d.js"></script>
-<script src="js/site.js"></script>
+<script src="c6.js"></script>
+<script src="hero3d.js"></script>
+<script src="site.js"></script>
 <script>
 {
   const today = new Date(); today.setHours(0, 0, 0, 0);
