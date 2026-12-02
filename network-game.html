@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Networked Game</title>
+<title>CoExistence · Networked Card Game</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="site.css">
@@ -16,51 +16,104 @@
 </div></header>
 
 <style>
-.net{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
-.node{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;display:grid;gap:10px;align-content:start}
-.node.server{border-color:var(--red);box-shadow:0 0 40px -12px #ff4a1c}
-.node h3{font-size:24px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.node h3 span{font:600 13px "Instrument Sans",sans-serif;color:var(--soft);text-transform:none}
-.arena{position:relative;aspect-ratio:12/8;background:var(--bg);border-radius:14px;overflow:hidden;background-image:linear-gradient(#2e2522 1px,transparent 1px),linear-gradient(90deg,#2e2522 1px,transparent 1px);background-size:calc(100%/12) calc(100%/8)}
-.pl{position:absolute;width:calc(100%/12);height:calc(100%/8);display:grid;place-items:center;transition:left .25s,top .25s}
-.pl i{width:62%;height:62%;border-radius:50%}
-.pl.a i{background:#ff4a1c;box-shadow:0 0 14px #ff4a1c}.pl.b i{background:#f6efe9}
-.feed{height:150px;overflow:auto;background:var(--bg2);border-radius:12px;padding:8px 10px;font:13px/1.5 ui-monospace,Consolas,monospace;color:var(--soft)}
-.feed div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.feed .bad{color:#ff7a52}.feed .ok{color:var(--good)}
-.netctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:16px;align-items:end}
-.frame{font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;background:var(--bg2);border-radius:12px;padding:10px 12px;color:var(--soft)}
-.frame b{color:var(--ink)}
-@media(max-width:900px){.net{grid-template-columns:minmax(0,1fr)}.netctl{grid-template-columns:minmax(0,1fr)}}
+.cx{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
+.tbl{display:grid;gap:14px}
+.who{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+.who small{font-weight:500;color:var(--soft)}
+.hand{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.card{position:relative;aspect-ratio:3/4;border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,#241d1a,#16110f);color:var(--ink);display:grid;grid-template-rows:auto 1fr auto;padding:6px;cursor:pointer;font:600 12px "Instrument Sans",sans-serif;text-transform:capitalize;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card .col{font:900 15px/1 "Sofia Sans Condensed",sans-serif;color:var(--soft)}
+.card svg{width:78%;height:100%;justify-self:center;align-self:center}
+.card.mine:hover:not(.gone),.card.sel{border-color:var(--red);transform:translateY(-4px);box-shadow:0 10px 30px -12px #ff4a1c}
+.card.sel{background:linear-gradient(160deg,#3a1a10,#16110f)}
+.card.target:hover:not(.gone){border-color:var(--good);transform:translateY(4px)}
+.card.gone{background:transparent;border-style:dashed;cursor:default;color:var(--soft)}
+.card.gone svg{opacity:0}
+.card.hit{animation:hit .5s}
+@keyframes hit{30%{transform:scale(1.08) rotate(-3deg);border-color:var(--red)}}
+.mid{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-block:1px dashed var(--line)}
+.score{display:flex;gap:18px;font-variant-numeric:tabular-nums}
+.score b{font:900 30px/1 "Sofia Sans Condensed",sans-serif;display:block}
+.score span{font-size:12px;color:var(--soft)}
+.cmd{display:flex;gap:8px;flex-wrap:wrap}
+.cmd input{width:7.5em;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px;font:700 16px ui-monospace,Consolas,monospace;text-transform:uppercase}
+.status{min-height:1.5em;font-weight:600}
+.wire{height:520px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:10px 12px;font:12.5px/1.55 ui-monospace,Consolas,monospace}
+.wire div{white-space:pre-wrap;overflow-wrap:anywhere}
+.wire .s{color:var(--soft)}.wire .s i{color:#ff7a52;font-style:normal}
+.wire .u{color:var(--good)}.wire .o{color:#9fb4ff}
+.wire .e{color:#ff7a52;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--soft)}
+.legend b{font-weight:700}
+.beats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.beats div{background:var(--bg2);border-radius:14px;padding:12px 14px;font-size:14px}
+.beats b{display:block;font:900 20px/1.1 "Sofia Sans Condensed",sans-serif;text-transform:uppercase}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.flow div{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.flow div b{display:block;font:900 22px/1.05 "Sofia Sans Condensed",sans-serif;text-transform:uppercase;margin-bottom:6px}
+.flow div p{font-size:14px;color:var(--soft)}
+.flow code{font-size:12.5px;color:var(--ink)}
+@media(max-width:980px){.cx{grid-template-columns:minmax(0,1fr)}.wire{height:300px}.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.hand{gap:5px}.card{padding:4px;border-radius:10px;font-size:10px}.flow{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band">
  <div class="wrap" style="display:grid;gap:22px">
   <div class="crumbs"><a href="index.html#work">Projects</a> / Networked game</div>
-  <h1 style="font-size:clamp(48px,8vw,112px)">Two clients, <em>one truth.</em></h1>
-  <p class="lede">My Java multiplayer game kept two players in sync through a socket server, using fixed 760-character frames that the server parsed and validated. This simulation shows the same idea running over a link you can make worse.</p>
-  <div class="panel netctl">
-   <label class="ctl" for="loss">Packet loss <output id="lossO">10%</output><input id="loss" type="range" min="0" max="0.6" step="0.05" value="0.1"></label>
-   <label class="ctl" for="lat">Latency <output id="latO">120 ms</output><input id="lat" type="range" min="20" max="600" step="20" value="120"></label>
-   <div class="row"><button class="btn hot" id="bad">Send a malformed frame</button><button class="btn" id="pause">Pause</button></div>
+  <h1 style="font-size:clamp(48px,7vw,96px)">Co<em>Existence.</em></h1>
+  <p class="lede">A two-player card game I built in Java: a multi-client TCP server that pairs players into their own game threads, a plain-text protocol, and a Swing client. Play it below against a bot and watch every message that would cross the wire.</p>
+  <div class="tags"><span>Java</span><span>TCP sockets</span><span>Multithreading</span><span>Swing</span><span>COSC 2P13</span></div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--bg2);padding-top:clamp(28px,4vw,48px)">
+ <div class="wrap cx">
+  <div class="panel tbl">
+   <div class="who"><span>Opponent <small>(bot client)</small></span><small id="oppNote">waiting</small></div>
+   <div class="hand" id="opp" aria-label="Opponent hand"></div>
+   <div class="mid">
+    <div class="score"><div><b id="rnd">1</b><span>Round / 5</span></div><div><b id="s1">0</b><span>You</span></div><div><b id="s2">0</b><span>Opponent</span></div><div><b>9</b><span>To win</span></div></div>
+    <form class="cmd" id="cmd" autocomplete="off"><label class="sr" for="mv" style="position:absolute;left:-9999px">Move</label><input id="mv" maxlength="4" placeholder="AE"><button class="btn hot" type="submit">Send</button><button class="btn" type="button" id="pass">Pass (PS)</button></form>
+   </div>
+   <div class="hand" id="you" aria-label="Your hand"></div>
+   <div class="who"><span>You <small>(player 1)</small></span><small>click your card, then theirs</small></div>
+   <p class="status" id="status" aria-live="polite"></p>
+   <div class="row"><button class="btn" id="newGame">New game</button></div>
   </div>
-  <div class="net">
-   <div class="node"><h3>Client A <span id="seqA">seq 0</span></h3><div class="arena" id="arA"></div><div class="feed" id="fA" aria-label="Client A log"></div></div>
-   <div class="node server"><h3>Server <span id="srvStat">0 ok · 0 rejected</span></h3><div class="arena" id="arS"></div><div class="feed" id="fS" aria-label="Server log"></div></div>
-   <div class="node"><h3>Client B <span id="seqB">seq 0</span></h3><div class="arena" id="arB"></div><div class="feed" id="fB" aria-label="Client B log"></div></div>
+  <div class="panel" style="display:grid;gap:10px">
+   <div class="who"><span>On the wire</span><small>port 21357</small></div>
+   <div class="legend"><span><b style="color:var(--soft)">S→</b> server to you</span><span><b style="color:var(--good)">→S</b> you to server</span><span><b style="color:#9fb4ff">opp→S</b> opponent to server</span></div>
+   <div class="wire" id="wire" aria-live="off"></div>
+   <p class="note">Messages are the exact strings my Java server prints. Here the server's rules run in your browser instead of over a real socket. Try typing <code>ZZ</code> or an illegal capture to see the server reject it.</p>
   </div>
-  <div class="panel" style="display:grid;gap:8px"><b>Last frame on the wire</b><div class="frame" id="frame"></div>
-   <p class="note">Simulation of the protocol idea, written for this site. The frame layout here is illustrative: field names and padding are not the original course format.</p></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap" style="display:grid;gap:22px">
+  <div class="split rise"><h2>The rules</h2><p class="lede">Each player is dealt 6 cards from a 16-card deck into columns A to F. On your turn, take one of the opponent's cards with one of yours, or pass. Two passes in a row starts a new round with a fresh deal. The game ends after 5 rounds or when someone reaches 9 points.</p></div>
+  <div class="beats rise">
+   <div><b>Axe → Hammer</b>+1 point</div>
+   <div><b>Hammer → Sword</b>+1 point</div>
+   <div><b>Sword → Axe</b>+1 point</div>
+   <div><b>Arrow → Anything</b>No point, but it removes a threat</div>
+  </div>
  </div>
 </section>
 
 <section class="band" style="background:var(--bg2)">
- <div class="wrap split rise">
-  <h2>What the simulation shows</h2>
-  <ul class="points">
-   <li><b>Fixed-size frames.</b> Every message is exactly 760 characters, so the receiver always knows where one ends and the next begins on a stream socket.</li>
-   <li><b>The server is the source of truth.</b> Clients send moves; only the server's validated state is broadcast, so both screens converge.</li>
-   <li><b>Defensive parsing.</b> Wrong length, unknown type or out-of-range values are rejected and logged instead of crashing the game.</li>
-   <li><b>Lossy links.</b> Unacknowledged moves are resent by sequence number, and duplicates are ignored, so loss slows the game down but never desyncs it.</li>
+ <div class="wrap" style="display:grid;gap:22px">
+  <h2 class="rise">How it works</h2>
+  <div class="flow rise">
+   <div><b>1. Accept</b><p>A <code>ServerSocket</code> on port 21357 accepts connections and puts each player in a thread-safe <code>ConcurrentLinkedQueue</code>.</p></div>
+   <div><b>2. Match</b><p>As soon as two players are waiting, the server pairs them and starts a <code>GameSession</code> on its own thread, so many games run at once.</p></div>
+   <div><b>3. Play</b><p>The session owns all game state. It reads one line per turn, validates the move, updates both hands and scores, and sends the new state to both clients.</p></div>
+   <div><b>4. Render</b><p>The Swing client listens on a background thread, parses each line by its prefix (<code>Your hand:</code>, <code>Round:</code>, <code>INVALID MOVE</code>) and redraws the cards.</p></div>
+  </div>
+  <ul class="points rise" style="max-width:70ch">
+   <li><b>The server is the single source of truth.</b> Clients only send moves like <code>AE</code> or <code>PS</code>; every rule is checked on the server, so a modified client can't cheat.</li>
+   <li><b>Two kinds of rejection.</b> Malformed input gets <code>SYNTAX ERROR</code>; well-formed but illegal moves (wrong matchup, empty slot, out of range) get <code>INVALID MOVE</code>. Either way the same player tries again.</li>
+   <li><b>Disconnects end cleanly.</b> If a client drops, the session stops and both sockets are closed in a <code>finally</code> block.</li>
+   <li><b>Responsive client.</b> Network reads happen off the Swing event thread, so the window never freezes while waiting for the opponent.</li>
   </ul>
  </div>
 </section>
@@ -71,63 +124,126 @@
 <script src="site.js"></script>
 <script>
 {
-  const $ = id => document.getElementById(id), GW = 12, GH = 8, LEN = 760;
-  const view = {A: {a: [2, 4], b: [9, 4]}, S: {a: [2, 4], b: [9, 4]}, B: {a: [2, 4], b: [9, 4]}};
-  const want = {a: [2, 4], b: [9, 4]};
-  let seq = {a: 0, b: 0}, applied = {a: 0, b: 0}, pending = {a: null, b: null}, ok = 0, rej = 0, paused = false;
-  const arenas = {A: $('arA'), S: $('arS'), B: $('arB')};
-  for (const k in arenas) arenas[k].innerHTML = '<div class="pl a"><i></i></div><div class="pl b"><i></i></div>';
-  const paint = () => { for (const k in arenas) { const [pa, pb] = arenas[k].children; const s = view[k];
-    pa.style.left = s.a[0] / GW * 100 + '%'; pa.style.top = s.a[1] / GH * 100 + '%'; pb.style.left = s.b[0] / GW * 100 + '%'; pb.style.top = s.b[1] / GH * 100 + '%'; } };
-  const log = (id, text, cls = '') => { const f = $(id), d = document.createElement('div'); d.textContent = text; if (cls) d.className = cls; f.append(d); while (f.children.length > 60) f.firstChild.remove(); f.scrollTop = 1e6; };
-  const pad2 = n => String(n).padStart(2, '0'), pad4 = n => String(n).padStart(4, '0');
-  const frameOf = (type, p, s, x, y) => { const head = `${type}|seq=${pad4(s)}|player=${p.toUpperCase()}|x=${pad2(x)}|y=${pad2(y)}|`; return head + '.'.repeat(LEN - head.length); };
-  const showFrame = f => { const head = f.replace(/\.+$/, ''); $('frame').innerHTML = `<b></b> <span></span>`; $('frame').firstChild.textContent = head; $('frame').lastChild.textContent = `+ ${f.length - head.length} padding chars = ${f.length} total`; };
-  const delay = () => +$('lat').value * (0.7 + Math.random() * 0.6), lost = () => Math.random() < +$('loss').value;
-  const C = p => p === 'a' ? 'A' : 'B';
-  function parse(f) { // server-side validation
-    if (f.length !== LEN) return 'wrong length ' + f.length;
-    const m = /^MOVE\|seq=(\d{4})\|player=([AB])\|x=(\d{2})\|y=(\d{2})\|\.*$/.exec(f);
-    if (!m) return 'unparseable header';
-    const x = +m[3], y = +m[4]; if (x >= GW || y >= GH) return 'out of range';
-    return {s: +m[1], p: m[2].toLowerCase(), x, y};
+  const $ = id => document.getElementById(id), COLS = 'ABCDEF';
+  const ICON = {
+    axe: '<svg viewBox="0 0 64 64"><path d="M18 56 44 14" stroke="#b07a4a" stroke-width="5" stroke-linecap="round"/><path d="M36 10c10-2 20 4 22 14-8-1-14 2-18 8l-8-6c3-5 4-10 4-16z" fill="#cfd3d6"/></svg>',
+    hammer: '<svg viewBox="0 0 64 64"><path d="M22 58 40 22" stroke="#b07a4a" stroke-width="6" stroke-linecap="round"/><path d="M26 8l26 12-6 10-26-12z" fill="#8d959b"/><path d="M26 8l-4 8 6 3z" fill="#5f666b"/></svg>',
+    sword: '<svg viewBox="0 0 64 64"><path d="M44 6 50 10 24 44 20 40z" fill="#dfe3e6"/><path d="M14 38l12 12" stroke="#ff4a1c" stroke-width="5" stroke-linecap="round"/><path d="M19 47l-9 9" stroke="#b07a4a" stroke-width="5" stroke-linecap="round"/></svg>',
+    arrow: '<svg viewBox="0 0 64 64"><path d="M10 54 52 12" stroke="#c9b28f" stroke-width="3.5" stroke-linecap="round"/><path d="M56 8 42 12l10 10z" fill="#dfe3e6"/><path d="M10 54l2-10 4 4zM10 54l10-2-4-4z" fill="#ff4a1c"/></svg>'
+  };
+  const BEATS = {axe: 'hammer', hammer: 'sword', sword: 'axe'};
+  let deck, hand1, hand2, score1, score2, round, passStreak, current, over, sel = null, busy = false;
+
+  // ---- wire log ----
+  const wire = $('wire');
+  function out(player, text, cls) { // a line the server sends to a client; we show what reaches player 1 (you)
+    if (player !== 0) return;
+    const d = document.createElement('div'); d.className = cls || 's';
+    d.innerHTML = '<i>S→ </i>'; d.append(text); wire.append(d); wire.scrollTop = wire.scrollHeight;
   }
-  function serverRecv(f) {
-    const r = parse(f);
-    if (typeof r === 'string') { rej++; log('fS', '✗ rejected: ' + r, 'bad'); }
-    else if (r.s <= applied[r.p]) { log('fS', `duplicate ${C(r.p)}#${r.s} ignored`); sendAck(r.p, r.s); }
-    else { applied[r.p] = r.s; view.S[r.p] = [r.x, r.y]; ok++; log('fS', `✓ ${C(r.p)}#${r.s} → (${r.x},${r.y})`, 'ok'); sendAck(r.p, r.s); broadcast(r.p, r.x, r.y); }
-    $('srvStat').textContent = `${ok} ok · ${rej} rejected`; paint();
+  function sent(player, text) {
+    const d = document.createElement('div'); d.className = player === 0 ? 'u' : 'o';
+    d.textContent = (player === 0 ? '→S ' : 'opp→S ') + text; wire.append(d); wire.scrollTop = wire.scrollHeight;
   }
-  function sendAck(p, s) { if (lost()) return; setTimeout(() => { if (pending[p] && pending[p].s === s) { pending[p] = null; log('f' + C(p), `ack #${s}`, 'ok'); } }, delay()); }
-  function broadcast(p, x, y) { for (const c of ['A', 'B']) { if (lost()) { log('f' + c, `state update lost`, 'bad'); continue; } setTimeout(() => { view[c][p] = [x, y]; paint(); }, delay()); } }
-  function transmit(p) {
-    const q = pending[p]; if (!q) return;
-    const f = frameOf('MOVE', p, q.s, q.x, q.y); showFrame(f);
-    if (lost()) log('f' + C(p), `#${q.s} lost in transit, will resend`, 'bad'); else setTimeout(() => serverRecv(f), delay());
-    q.t = performance.now();
+
+  // ---- server logic, ported line for line from GameSession.java ----
+  const displayHand = h => h.map((c, i) => COLS[i] + ': ' + (c == null ? '[X]' : c) + '  ').join('');
+  function dealCards() {
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    hand1 = deck.slice(0, 6); hand2 = deck.slice(6, 12);
   }
-  function move(p) {
-    if (pending[p]) return; // wait for the ack before the next move
-    const [x, y] = want[p], dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([dx, dy]) => x + dx >= 0 && x + dx < GW && y + dy >= 0 && y + dy < GH);
-    const [dx, dy] = dirs[Math.floor(Math.random() * dirs.length)];
-    want[p] = [x + dx, y + dy]; seq[p]++; view[C(p)][p] = [x + dx, y + dy];
-    pending[p] = {s: seq[p], x: x + dx, y: y + dy, t: 0}; $('seq' + C(p)).textContent = 'seq ' + seq[p];
-    log('f' + C(p), `send #${seq[p]} → (${x + dx},${y + dy})`); transmit(p); paint();
+  function sendHandsToPlayers() {
+    out(0, 'Your hand: ' + displayHand(hand1)); out(0, 'Opponent hand: ' + displayHand(hand2));
   }
-  $('bad').addEventListener('click', () => {
-    const kinds = [() => 'MOVE|seq=0001|player=A|x=07|y=03|', () => frameOf('MOVE', 'a', 999, 40, 2), () => frameOf('JUMP', 'b', 5, 3, 3)];
-    const f = kinds[Math.floor(Math.random() * kinds.length)](); showFrame(f.length < LEN ? f : f); log('fA', 'injected a malformed frame', 'bad'); setTimeout(() => serverRecv(f), delay());
-  });
-  $('pause').addEventListener('click', () => { paused = !paused; $('pause').textContent = paused ? 'Resume' : 'Pause'; });
-  for (const id of ['loss', 'lat']) $(id).addEventListener('input', () => { $('lossO').textContent = Math.round($('loss').value * 100) + '%'; $('latO').textContent = $('lat').value + ' ms'; });
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  setInterval(() => {
-    if (paused || reduce) return;
-    move(Math.random() < 0.5 ? 'a' : 'b');
-    for (const p of ['a', 'b']) if (pending[p] && performance.now() - pending[p].t > +$('lat').value * 3 + 300) { log('f' + C(p), `timeout, resending #${pending[p].s}`); transmit(p); }
-  }, 650);
-  paint(); log('fS', 'listening on :5000'); showFrame(frameOf('MOVE', 'a', 0, 2, 4));
+  function prompt() {
+    const p = current, cs = p === 0 ? score1 : score2, os = p === 0 ? score2 : score1;
+    out(p, '*****************'); out(p, 'Round: ' + round); out(p, `Score: You ${cs} - Opponent ${os}`);
+    out(p, 'Your hand: ' + displayHand(p === 0 ? hand1 : hand2));
+    out(p, 'Your Turn (You can type your moves like AE or PS (for pass):  ');
+  }
+  function processMove(player, from, to) {
+    const att = player === 0 ? hand1 : hand2, def = player === 0 ? hand2 : hand1;
+    if (from >= att.length || to >= def.length) return false;
+    const a = att[from], d = def[to];
+    if (a == null || d == null) return false;
+    let legal = false, msg = '';
+    if (BEATS[a] === d) { legal = true; msg = a[0].toUpperCase() + a.slice(1) + ' takes ' + d[0].toUpperCase() + d.slice(1) + '!'; }
+    else if (a === 'arrow') { legal = true; msg = 'Arrow takes ' + d + '!'; }
+    if (!legal) return false;
+    out(0, msg, 'e'); flash(player === 0 ? 'opp' : 'you', to);
+    def[to] = null;
+    if (a !== 'arrow') { if (player === 0) score1++; else score2++; }
+    return true;
+  }
+  function endGame() {
+    over = true; out(0, 'Game Over!', 'e'); out(0, `Final Score: You ${score1} - Opponent ${score2}`, 'e');
+    $('status').textContent = score1 > score2 ? 'You win!' : score1 < score2 ? 'The bot wins this time.' : "It's a draw.";
+  }
+  function receive(player, raw) { // one iteration of the server's while loop
+    if (over || player !== current) return;
+    sent(player, raw);
+    const move = raw.trim().toUpperCase();
+    if (move === 'PS') {
+      passStreak++; out(player, 'You passed.');
+      if (passStreak >= 2) { round++; dealCards(); sendHandsToPlayers(); passStreak = 0; out(0, 'New round started!', 'e'); }
+    } else if (/^[A-F][A-F]$/.test(move)) {
+      if (!processMove(player, move.charCodeAt(0) - 65, move.charCodeAt(1) - 65)) { out(player, 'INVALID MOVE', 'e'); return again(); }
+      passStreak = 0; sendHandsToPlayers();
+    } else { out(player, 'SYNTAX ERROR', 'e'); return again(); }
+    if (score1 >= 9 || score2 >= 9 || round > 5) { render(); return endGame(); }
+    current = 1 - current; turn();
+  }
+  function again() { render(); turn(); }
+  function turn() {
+    if (round > 5 || score1 >= 9 || score2 >= 9) return endGame();
+    prompt(); render();
+    if (current === 1) {
+      busy = true; $('oppNote').textContent = 'thinking…'; $('status').textContent = "Opponent's turn";
+      setTimeout(() => { busy = false; $('oppNote').textContent = 'waiting'; receive(1, botMove()); }, 900);
+    } else $('status').textContent = sel == null ? 'Your turn: pick one of your cards' : 'Now pick the card to take';
+  }
+
+  // ---- simple bot (the "second client") ----
+  function botMove() {
+    const caps = [], arrows = [];
+    hand2.forEach((a, i) => a && hand1.forEach((d, j) => { if (!d) return; if (BEATS[a] === d) caps.push(COLS[i] + COLS[j]); else if (a === 'arrow') arrows.push([COLS[i] + COLS[j], d]); }));
+    if (caps.length) return caps[Math.floor(Math.random() * caps.length)];
+    const threats = arrows.filter(([, d]) => d !== 'arrow' && hand2.some(c => c && BEATS[d] === c));
+    if (threats.length && Math.random() < .7) return threats[0][0];
+    if (arrows.length && Math.random() < .3) return arrows[0][0];
+    return 'PS';
+  }
+
+  // ---- UI ----
+  function cardEl(c, i, side) {
+    const b = document.createElement('button'); b.type = 'button';
+    b.className = 'card ' + (side === 'you' ? 'mine' : 'target') + (c == null ? ' gone' : '') + (side === 'you' && sel === i ? ' sel' : '');
+    b.innerHTML = `<span class="col">${COLS[i]}</span>${c ? ICON[c] : '<svg></svg>'}<span>${c || '[X]'}</span>`;
+    b.setAttribute('aria-label', (side === 'you' ? 'Your ' : 'Opponent ') + 'column ' + COLS[i] + ': ' + (c || 'empty'));
+    b.onclick = () => pick(side, i); return b;
+  }
+  function render() {
+    $('you').replaceChildren(...hand1.map((c, i) => cardEl(c, i, 'you')));
+    $('opp').replaceChildren(...hand2.map((c, i) => cardEl(c, i, 'opp')));
+    $('rnd').textContent = Math.min(round, 5); $('s1').textContent = score1; $('s2').textContent = score2;
+  }
+  function flash(side, i) { requestAnimationFrame(() => { const el = $(side).children[i]; if (el) el.classList.add('hit'); }); }
+  function pick(side, i) {
+    if (over || busy || current !== 0) return;
+    if (side === 'you') { if (!hand1[i]) return; sel = sel === i ? null : i; render(); $('status').textContent = sel == null ? 'Your turn: pick one of your cards' : 'Now pick the card to take'; return; }
+    if (sel == null) { $('status').textContent = 'Pick one of your cards first'; return; }
+    const m = COLS[sel] + COLS[i]; sel = null; receive(0, m);
+  }
+  $('cmd').onsubmit = e => { e.preventDefault(); if (over || busy || current !== 0) return; const v = $('mv').value; if (!v.trim()) return; $('mv').value = ''; sel = null; receive(0, v); };
+  $('pass').onclick = () => { if (over || busy || current !== 0) return; sel = null; receive(0, 'PS'); };
+  function start() {
+    deck = []; ['axe', 'hammer', 'sword', 'arrow'].forEach(c => { for (let k = 0; k < 4; k++) deck.push(c); });
+    score1 = score2 = 0; round = 1; passStreak = 0; current = 0; over = false; sel = null; busy = false;
+    wire.replaceChildren(); const d = document.createElement('div'); d.className = 's'; d.textContent = '# matched with another player, GameSession started'; wire.append(d);
+    dealCards(); sendHandsToPlayers(); turn();
+  }
+  $('newGame').onclick = () => { if (!busy) start(); };
+  start();
 }
 </script>
 </body>

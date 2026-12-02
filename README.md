@@ -3,20 +3,22 @@
 A static, multi-page site. Plain HTML, CSS and JavaScript with no build step, so it runs on GitHub Pages as-is.
 
 ```
-index.html                 Home: 3D self-playing Connect 6 hero, scroll story, project rail
-about.html                 Experience, education, skills, availability
-projects/connect6.html     Playable Connect 6 board + how the RL agents learn
-projects/prompt-injection.html  Attack lab + results (reads js/pi-data.js)
-projects/fairness.html     Fairness/accuracy trade-off demo (synthetic data)
-projects/tsp.html          Live genetic algorithm for the TSP
-projects/network-game.html Packet-level simulation of the networked game
-css/site.css               Shared design system
-js/site.js                 Copy-email button, rail arrows, particle sphere
-js/c6.js                   Connect 6 rules + heuristic agent + 2D board
-js/hero3d.js               three.js 3D board on the home page
-js/pi-data.js              Your prompt-injection numbers and examples
-resume.pdf                 Linked from every "Resume" button
+index.html             Home: photo hero, 3D self-playing Connect 6 board, scroll story, project rail
+about.html             Experience, education, skills, availability
+connect6.html          Playable Connect 6 board + how the RL agents learn
+prompt-injection.html  Attack lab + results (reads pi-data.js)
+fairness.html          Fairness/accuracy trade-off demo (synthetic data)
+tsp.html               Live genetic algorithm for the TSP
+network-game.html      Playable CoExistence card game + live protocol log
+site.css               Shared design system
+site.js                Copy-email button, rail arrows, particle sphere
+c6.js                  Connect 6 rules + heuristic agent + 2D board
+hero3d.js              three.js 3D board on the home page
+pi-data.js             Your prompt-injection numbers and examples
+meet.webp              Your photo
+resume.pdf             Linked from every "Resume" button
 ```
+All files sit at the top level (no folders), so uploading to GitHub is just drag, drop, commit.
 
 ## Put it online (GitHub Pages)
 
@@ -29,7 +31,7 @@ To preview on your laptop: in this folder run `python -m http.server 8000` and o
 
 ## Add your prompt-injection results
 
-Open `js/pi-data.js` and fill in:
+Open `pi-data.js` and fill in:
 
 - `RESULTS`: one row per setup, your defence **last** (it gets highlighted):
   ```js
@@ -47,10 +49,10 @@ Only put in numbers you actually measured.
 
 ## After Connect 6 training (Dec 13)
 
-The board currently plays against a hand-written heuristic (`agentMove` in `js/c6.js`). To use your trained policy:
+The board currently plays against a hand-written heuristic (`agentMove` in `c6.js`). To use your trained policy:
 
-1. Export it from PyTorch: `torch.onnx.export(model, dummy_input, "policy.onnx")` and put `policy.onnx` in the site root.
-2. Add `<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>` to `projects/connect6.html`.
+1. Export it from PyTorch: `torch.onnx.export(model, dummy_input, "policy.onnx")` and put `policy.onnx` next to the other files.
+2. Add `<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>` to `connect6.html`.
 3. Replace `agentMove` with a function that encodes the board the same way as in training, runs the session, masks illegal moves and picks the best legal cell.
 4. Add your real results (Elo, win rates) to the "Evaluation" section.
 
@@ -60,4 +62,4 @@ Nothing needs a database right now (scores are kept in the visitor's browser). I
 
 ## Editing text
 
-Every page is ordinary HTML: search for the sentence you want to change and edit it. Colours and fonts are the variables at the top of `css/site.css`.
+Every page is ordinary HTML: search for the sentence you want to change and edit it. Colours and fonts are the variables at the top of `site.css`.
