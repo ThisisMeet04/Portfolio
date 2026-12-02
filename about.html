@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Meet Sagar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.tl{display:grid;gap:16px}
+.job{display:grid;grid-template-columns:11em minmax(0,1fr);gap:20px;padding:24px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+.job .when{color:var(--soft);font-weight:600;font-variant-numeric:tabular-nums}
+.job h3{font-size:clamp(24px,3vw,32px)}
+.job p{color:var(--soft);margin-top:6px;max-width:62ch}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.avail{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.avl b{display:block;font:900 34px/1 "Sofia Sans Condensed",sans-serif;text-transform:uppercase;margin-bottom:8px}.avl span{color:var(--soft)}
+@media(max-width:700px){.job{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+</head>
+<body>
+<header class="nav band" style="padding-block:0"><div class="wrap">
+ <a class="logo" href="index.html"><i></i>Meet Sagar</a>
+ <nav class="links" aria-label="Pages"><a href="index.html">Home</a><a href="index.html#work">Projects</a><a href="projects/connect6.html">Play</a><a href="about.html" aria-current="page">About</a><a href="#contact">Contact</a></nav>
+ <a class="btn hot" href="resume.pdf">Resume</a>
+</div></header>
+
+<section class="band phead">
+ <div class="glow" style="width:42vw;height:42vw;right:-10vw;top:-12vw;background:#ff4a1c;opacity:.32"></div>
+ <div class="wrap">
+  <div>
+   <div class="crumbs"><a href="index.html">Home</a> / About</div>
+   <h1 style="font-size:clamp(44px,6vw,84px)">Curious about <em>agents.</em> Careful about evidence.</h1>
+   <p class="lede" style="margin-top:18px">I'm a fourth-year Computer Science student at Brock University in St. Catharines, Ontario. I like building AI systems and then trying hard to break them: self-play agents, fairness-aware models and LLM assistants that have to survive hostile input.</p>
+   <div class="row" style="margin-top:22px"><a class="btn hot" href="index.html#work">See my projects</a><a class="btn" href="resume.pdf">Download resume</a></div>
+  </div>
+  <canvas class="sphere" aria-hidden="true"></canvas>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap" style="display:grid;gap:24px">
+  <h2 class="rise">Experience</h2>
+  <div class="tl">
+   <div class="job rise"><span class="when">Sep 2025 – Jan 2026</span><div><h3>Systems Officer 2 (Co-op)</h3><p>Ontario Public Service, Ministry of Public and Business Service Delivery and Procurement, St. Catharines. Worked with Release Management and Service Design teams to streamline technical workflows, troubleshoot client issues and improve process reliability. Tracked and documented service requests, project records and operational reports.</p></div></div>
+   <div class="job rise"><span class="when">Apr 2023 – Aug 2023</span><div><h3>Frontend and Backend Developer Apprentice</h3><p>Csoft Technology, Ahmedabad, India. Built a rule-based customer-support chatbot in C and a fully responsive company website with reusable HTML, CSS and JavaScript components.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--bg2)">
+ <div class="wrap" style="display:grid;gap:24px">
+  <div class="split rise"><h2>Education</h2>
+   <div><h3 style="font-size:28px">Brock University</h3><p class="lede" style="margin-top:6px">Honours BSc in Computer Science, Sep 2023 – Apr 2028 (expected)</p>
+    <div class="tags" style="margin-top:16px"><span>Reinforcement Learning</span><span>Artificial Intelligence</span><span>Ethics in AI</span><span>Operating Systems</span><span>Advanced Algorithms</span><span>Advanced Data Structures</span><span>Software Engineering</span><span>Database Management Systems</span><span>Internet Technologies</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap" style="display:grid;gap:24px">
+  <h2 class="rise">Toolkit</h2>
+  <div class="skills">
+   <div class="panel rise"><h3>Languages</h3><div class="tags" style="margin-top:12px"><span>Python</span><span>C</span><span>Java</span><span>SQL</span><span>JavaScript</span><span>HTML/CSS</span><span>LaTeX</span></div></div>
+   <div class="panel rise"><h3>ML and data</h3><div class="tags" style="margin-top:12px"><span>PyTorch</span><span>NumPy</span><span>pandas</span><span>scikit-learn</span><span>SciPy</span><span>Matplotlib</span><span>Gymnasium</span><span>Fairlearn</span></div></div>
+   <div class="panel rise"><h3>AI methods</h3><div class="tags" style="margin-top:12px"><span>PPO, A2C, GAE</span><span>GRPO-style</span><span>CNNs</span><span>Self-play</span><span>LLM agents</span><span>Prompt-injection defence</span><span>Evaluation</span></div></div>
+   <div class="panel rise"><h3>Engineering</h3><div class="tags" style="margin-top:12px"><span>Git</span><span>Testing and debugging</span><span>Reproducible experiments</span><span>Socket programming</span><span>Documentation</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--bg2)">
+ <div class="wrap" style="display:grid;gap:24px">
+  <div class="split rise"><h2>Availability</h2><p class="lede">I'm looking for AI, machine learning and software engineering internships.</p></div>
+  <div class="avail">
+   <div class="panel rise avl"><b>Summer 2027</b><span>Full-time, May to August</span></div>
+   <div class="panel rise avl"><b>During term</b><span>Part-time, up to 24 hours a week</span></div>
+   <div class="panel rise avl"><b>Where</b><span>Remote, hybrid or on-site in Canada</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band contact" id="contact"><div class="wrap"><h2>Let's talk Summer 2027.</h2><div style="display:grid;gap:14px"><p class="mail" id="mail">kv23cr@brocku.ca</p><div class="row"><button class="btn" id="copyMail">Copy email</button><a class="btn" href="https://www.linkedin.com/in/meet-sagar040905/">LinkedIn</a><a class="btn" href="resume.pdf">Resume</a></div></div></div></section>
+<footer class="band"><div class="wrap"><span>© 2026 Meet Sagar</span><a href="index.html">Back to home</a></div></footer>
+<script src="js/site.js"></script>
+</body>
+</html>

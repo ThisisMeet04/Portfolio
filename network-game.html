@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Networked Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header class="nav band" style="padding-block:0"><div class="wrap">
+ <a class="logo" href="../index.html"><i></i>Meet Sagar</a>
+ <nav class="links" aria-label="Pages"><a href="../index.html">Home</a><a href="../index.html#work" aria-current="page">Projects</a><a href="connect6.html">Play</a><a href="../about.html">About</a><a href="#contact">Contact</a></nav>
+ <a class="btn hot" href="../resume.pdf">Resume</a>
+</div></header>
+
+<style>
+.net{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.node{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;display:grid;gap:10px;align-content:start}
+.node.server{border-color:var(--red);box-shadow:0 0 40px -12px #ff4a1c}
+.node h3{font-size:24px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.node h3 span{font:600 13px "Instrument Sans",sans-serif;color:var(--soft);text-transform:none}
+.arena{position:relative;aspect-ratio:12/8;background:var(--bg);border-radius:14px;overflow:hidden;background-image:linear-gradient(#2e2522 1px,transparent 1px),linear-gradient(90deg,#2e2522 1px,transparent 1px);background-size:calc(100%/12) calc(100%/8)}
+.pl{position:absolute;width:calc(100%/12);height:calc(100%/8);display:grid;place-items:center;transition:left .25s,top .25s}
+.pl i{width:62%;height:62%;border-radius:50%}
+.pl.a i{background:#ff4a1c;box-shadow:0 0 14px #ff4a1c}.pl.b i{background:#f6efe9}
+.feed{height:150px;overflow:auto;background:var(--bg2);border-radius:12px;padding:8px 10px;font:13px/1.5 ui-monospace,Consolas,monospace;color:var(--soft)}
+.feed div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed .bad{color:#ff7a52}.feed .ok{color:var(--good)}
+.netctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:16px;align-items:end}
+.frame{font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;background:var(--bg2);border-radius:12px;padding:10px 12px;color:var(--soft)}
+.frame b{color:var(--ink)}
+@media(max-width:900px){.net{grid-template-columns:minmax(0,1fr)}.netctl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+ <div class="wrap" style="display:grid;gap:22px">
+  <div class="crumbs"><a href="../index.html#work">Projects</a> / Networked game</div>
+  <h1 style="font-size:clamp(48px,8vw,112px)">Two clients, <em>one truth.</em></h1>
+  <p class="lede">My Java multiplayer game kept two players in sync through a socket server, using fixed 760-character frames that the server parsed and validated. This simulation shows the same idea running over a link you can make worse.</p>
+  <div class="panel netctl">
+   <label class="ctl" for="loss">Packet loss <output id="lossO">10%</output><input id="loss" type="range" min="0" max="0.6" step="0.05" value="0.1"></label>
+   <label class="ctl" for="lat">Latency <output id="latO">120 ms</output><input id="lat" type="range" min="20" max="600" step="20" value="120"></label>
+   <div class="row"><button class="btn hot" id="bad">Send a malformed frame</button><button class="btn" id="pause">Pause</button></div>
+  </div>
+  <div class="net">
+   <div class="node"><h3>Client A <span id="seqA">seq 0</span></h3><div class="arena" id="arA"></div><div class="feed" id="fA" aria-label="Client A log"></div></div>
+   <div class="node server"><h3>Server <span id="srvStat">0 ok · 0 rejected</span></h3><div class="arena" id="arS"></div><div class="feed" id="fS" aria-label="Server log"></div></div>
+   <div class="node"><h3>Client B <span id="seqB">seq 0</span></h3><div class="arena" id="arB"></div><div class="feed" id="fB" aria-label="Client B log"></div></div>
+  </div>
+  <div class="panel" style="display:grid;gap:8px"><b>Last frame on the wire</b><div class="frame" id="frame"></div>
+   <p class="note">Simulation of the protocol idea, written for this site. The frame layout here is illustrative: field names and padding are not the original course format.</p></div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--bg2)">
+ <div class="wrap split rise">
+  <h2>What the simulation shows</h2>
+  <ul class="points">
+   <li><b>Fixed-size frames.</b> Every message is exactly 760 characters, so the receiver always knows where one ends and the next begins on a stream socket.</li>
+   <li><b>The server is the source of truth.</b> Clients send moves; only the server's validated state is broadcast, so both screens converge.</li>
+   <li><b>Defensive parsing.</b> Wrong length, unknown type or out-of-range values are rejected and logged instead of crashing the game.</li>
+   <li><b>Lossy links.</b> Unacknowledged moves are resent by sequence number, and duplicates are ignored, so loss slows the game down but never desyncs it.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="band"><div class="wrap"><a class="next" href="prompt-injection.html"><span class="muted">Next project</span><h2>Prompt-injection defence →</h2></a></div></section>
+<section class="band contact" id="contact"><div class="wrap"><h2>Let's talk Summer 2027.</h2><div style="display:grid;gap:14px"><p class="mail" id="mail">kv23cr@brocku.ca</p><div class="row"><button class="btn" id="copyMail">Copy email</button><a class="btn" href="https://www.linkedin.com/in/meet-sagar040905/">LinkedIn</a><a class="btn" href="../resume.pdf">Resume</a></div></div></div></section>
+<footer class="band"><div class="wrap"><span>© 2026 Meet Sagar</span><a href="../index.html">Back to home</a></div></footer>
+<script src="../js/site.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id), GW = 12, GH = 8, LEN = 760;
+  const view = {A: {a: [2, 4], b: [9, 4]}, S: {a: [2, 4], b: [9, 4]}, B: {a: [2, 4], b: [9, 4]}};
+  const want = {a: [2, 4], b: [9, 4]};
+  let seq = {a: 0, b: 0}, applied = {a: 0, b: 0}, pending = {a: null, b: null}, ok = 0, rej = 0, paused = false;
+  const arenas = {A: $('arA'), S: $('arS'), B: $('arB')};
+  for (const k in arenas) arenas[k].innerHTML = '<div class="pl a"><i></i></div><div class="pl b"><i></i></div>';
+  const paint = () => { for (const k in arenas) { const [pa, pb] = arenas[k].children; const s = view[k];
+    pa.style.left = s.a[0] / GW * 100 + '%'; pa.style.top = s.a[1] / GH * 100 + '%'; pb.style.left = s.b[0] / GW * 100 + '%'; pb.style.top = s.b[1] / GH * 100 + '%'; } };
+  const log = (id, text, cls = '') => { const f = $(id), d = document.createElement('div'); d.textContent = text; if (cls) d.className = cls; f.append(d); while (f.children.length > 60) f.firstChild.remove(); f.scrollTop = 1e6; };
+  const pad2 = n => String(n).padStart(2, '0'), pad4 = n => String(n).padStart(4, '0');
+  const frameOf = (type, p, s, x, y) => { const head = `${type}|seq=${pad4(s)}|player=${p.toUpperCase()}|x=${pad2(x)}|y=${pad2(y)}|`; return head + '.'.repeat(LEN - head.length); };
+  const showFrame = f => { const head = f.replace(/\.+$/, ''); $('frame').innerHTML = `<b></b> <span></span>`; $('frame').firstChild.textContent = head; $('frame').lastChild.textContent = `+ ${f.length - head.length} padding chars = ${f.length} total`; };
+  const delay = () => +$('lat').value * (0.7 + Math.random() * 0.6), lost = () => Math.random() < +$('loss').value;
+  const C = p => p === 'a' ? 'A' : 'B';
+  function parse(f) { // server-side validation
+    if (f.length !== LEN) return 'wrong length ' + f.length;
+    const m = /^MOVE\|seq=(\d{4})\|player=([AB])\|x=(\d{2})\|y=(\d{2})\|\.*$/.exec(f);
+    if (!m) return 'unparseable header';
+    const x = +m[3], y = +m[4]; if (x >= GW || y >= GH) return 'out of range';
+    return {s: +m[1], p: m[2].toLowerCase(), x, y};
+  }
+  function serverRecv(f) {
+    const r = parse(f);
+    if (typeof r === 'string') { rej++; log('fS', '✗ rejected: ' + r, 'bad'); }
+    else if (r.s <= applied[r.p]) { log('fS', `duplicate ${C(r.p)}#${r.s} ignored`); sendAck(r.p, r.s); }
+    else { applied[r.p] = r.s; view.S[r.p] = [r.x, r.y]; ok++; log('fS', `✓ ${C(r.p)}#${r.s} → (${r.x},${r.y})`, 'ok'); sendAck(r.p, r.s); broadcast(r.p, r.x, r.y); }
+    $('srvStat').textContent = `${ok} ok · ${rej} rejected`; paint();
+  }
+  function sendAck(p, s) { if (lost()) return; setTimeout(() => { if (pending[p] && pending[p].s === s) { pending[p] = null; log('f' + C(p), `ack #${s}`, 'ok'); } }, delay()); }
+  function broadcast(p, x, y) { for (const c of ['A', 'B']) { if (lost()) { log('f' + c, `state update lost`, 'bad'); continue; } setTimeout(() => { view[c][p] = [x, y]; paint(); }, delay()); } }
+  function transmit(p) {
+    const q = pending[p]; if (!q) return;
+    const f = frameOf('MOVE', p, q.s, q.x, q.y); showFrame(f);
+    if (lost()) log('f' + C(p), `#${q.s} lost in transit, will resend`, 'bad'); else setTimeout(() => serverRecv(f), delay());
+    q.t = performance.now();
+  }
+  function move(p) {
+    if (pending[p]) return; // wait for the ack before the next move
+    const [x, y] = want[p], dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([dx, dy]) => x + dx >= 0 && x + dx < GW && y + dy >= 0 && y + dy < GH);
+    const [dx, dy] = dirs[Math.floor(Math.random() * dirs.length)];
+    want[p] = [x + dx, y + dy]; seq[p]++; view[C(p)][p] = [x + dx, y + dy];
+    pending[p] = {s: seq[p], x: x + dx, y: y + dy, t: 0}; $('seq' + C(p)).textContent = 'seq ' + seq[p];
+    log('f' + C(p), `send #${seq[p]} → (${x + dx},${y + dy})`); transmit(p); paint();
+  }
+  $('bad').addEventListener('click', () => {
+    const kinds = [() => 'MOVE|seq=0001|player=A|x=07|y=03|', () => frameOf('MOVE', 'a', 999, 40, 2), () => frameOf('JUMP', 'b', 5, 3, 3)];
+    const f = kinds[Math.floor(Math.random() * kinds.length)](); showFrame(f.length < LEN ? f : f); log('fA', 'injected a malformed frame', 'bad'); setTimeout(() => serverRecv(f), delay());
+  });
+  $('pause').addEventListener('click', () => { paused = !paused; $('pause').textContent = paused ? 'Resume' : 'Pause'; });
+  for (const id of ['loss', 'lat']) $(id).addEventListener('input', () => { $('lossO').textContent = Math.round($('loss').value * 100) + '%'; $('latO').textContent = $('lat').value + ' ms'; });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setInterval(() => {
+    if (paused || reduce) return;
+    move(Math.random() < 0.5 ? 'a' : 'b');
+    for (const p of ['a', 'b']) if (pending[p] && performance.now() - pending[p].t > +$('lat').value * 3 + 300) { log('f' + C(p), `timeout, resending #${pending[p].s}`); transmit(p); }
+  }, 650);
+  paint(); log('fS', 'listening on :5000'); showFrame(frameOf('MOVE', 'a', 0, 2, 4));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet Sagar</title>
+<meta name="description" content="Meet Sagar: Computer Science student at Brock University building reinforcement learning agents, LLM defences and honest ML evaluations.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="nav band" style="padding-block:0"><div class="wrap">
+ <a class="logo" href="index.html"><i></i>Meet Sagar</a>
+ <nav class="links" aria-label="Pages"><a href="index.html" aria-current="page">Home</a><a href="index.html#work">Projects</a><a href="projects/connect6.html">Play</a><a href="about.html">About</a><a href="#contact">Contact</a></nav>
+ <a class="btn hot" href="resume.pdf">Resume</a>
+</div></header>
+
+<style>
+.hero{position:relative;overflow:hidden;min-height:calc(100svh - 70px);display:grid;align-items:center;padding-block:clamp(32px,6vh,72px) 0}
+.hero .bgword{position:absolute;left:50%;top:44%;translate:-50% -50%;font:900 clamp(120px,24vw,380px)/.8 "Sofia Sans Condensed",sans-serif;text-transform:uppercase;letter-spacing:-.02em;color:#f6efe90f;white-space:nowrap;pointer-events:none;will-change:transform}
+.hero .halo{position:absolute;left:50%;bottom:-10%;width:min(70vw,820px);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,#ff4a1c66,#ff4a1c22 55%,transparent);filter:blur(10px);pointer-events:none}
+.hero .me{z-index:2;position:absolute;left:59%;bottom:0;translate:-50% 0;height:min(88%,820px);display:flex;align-items:flex-end;justify-content:center;pointer-events:none;will-change:transform}
+.hero .me img{height:100%;width:auto;max-width:none;object-fit:contain;object-position:bottom;-webkit-mask-image:radial-gradient(ellipse 58% 66% at 50% 36%,#000 42%,#0009 66%,transparent 96%);mask-image:radial-gradient(ellipse 58% 66% at 50% 36%,#000 42%,#0009 66%,transparent 96%)}
+.hero .ph{width:100%;height:100%;display:grid;place-items:end center}
+.hero .ph svg{width:80%;height:auto}
+.hero .inner{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:24px;min-height:min(78svh,760px);padding-bottom:clamp(24px,6vh,64px)}
+.hero .hi{font:400 clamp(36px,4.6vw,68px)/1 "Instrument Sans",sans-serif;color:var(--ink);letter-spacing:-.02em}
+.hero .hi b{font-weight:700}
+.hero h1{position:relative;z-index:1;font-size:clamp(84px,11vw,176px);line-height:.86;margin-top:8px}
+.hero .chip,.hero .hi,.hero .lede,.hero .ctas,.hero .roles{position:relative;z-index:3}
+.hero h1 .first,.hero h1 .last{display:block;animation:fromBehind 1.1s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 .last{animation-delay:.18s}
+@keyframes fromBehind{from{transform:translateX(min(38vw,520px));opacity:0}40%{opacity:1}to{transform:none;opacity:1}}
+.hero h1 .first{display:block;color:var(--red);text-shadow:0 0 60px #ff4a1c55}
+.hero .lede{margin-top:22px;max-width:40ch;color:#d6ccc5;text-shadow:0 1px 14px #0e0c0b,0 0 4px #0e0c0b}
+.hero .roles,.hero h1,.hero .hi{text-shadow:0 2px 24px #0e0c0bcc}
+.hero .ctas{margin-top:26px}
+.hero .roles{justify-self:end;text-align:right;display:grid;gap:6px}
+.hero .roles span{font:800 clamp(18px,2vw,28px)/1 "Sofia Sans Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--red2)}
+.hero .roles strong{font:900 clamp(48px,6vw,96px)/.86 "Sofia Sans Condensed",sans-serif;text-transform:uppercase}
+.hero .cue{position:absolute;left:50%;bottom:14px;translate:-50% 0;z-index:3;width:26px;height:40px;border:2px solid var(--soft);border-radius:14px}
+.hero .cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--ink);animation:cue 1.6s infinite}
+@keyframes cue{to{transform:translateY(12px);opacity:0}}
+@media(max-width:860px){
+ .hero{min-height:auto}
+ .hero .inner{grid-template-columns:minmax(0,1fr);min-height:0;padding-bottom:0}
+ .hero .me{position:relative;left:auto;translate:none;height:auto;width:min(92%,440px);margin:8px auto 0;z-index:1}
+ .hero .me img{width:100%;height:auto}
+ .hero .halo{bottom:0;width:120vw}
+ .hero .bgword{top:250px;font-size:34vw}
+ .hero .roles{justify-self:start;text-align:left;margin-top:28px}
+ .hero .cue{display:none}
+}
+</style>
+<section class="band hero" id="top">
+ <div class="bgword" aria-hidden="true">Portfolio</div>
+ <div class="halo" aria-hidden="true"></div>
+ <div class="me" id="me">
+  <img src="img/meet.webp" alt="Meet Sagar" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+  <div class="ph" hidden aria-hidden="true"><svg viewBox="0 0 400 500"><defs><linearGradient id="phg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a25"/><stop offset="1" stop-color="#1d1816" stop-opacity="0"/></linearGradient></defs><circle cx="200" cy="170" r="88" fill="url(#phg)"/><path d="M40 500c0-120 70-200 160-200s160 80 160 200z" fill="url(#phg)"/><text x="200" y="180" text-anchor="middle" fill="#b3a79f" font-family="Instrument Sans,sans-serif" font-size="18">your photo</text><text x="200" y="204" text-anchor="middle" fill="#b3a79f" font-family="Instrument Sans,sans-serif" font-size="13">img/meet.webp</text></svg></div>
+ </div>
+ <div class="wrap inner">
+  <div>
+   <span class="chip"><b></b>Open to Summer 2027 internships</span>
+   <p class="hi" style="margin-top:22px"><b>Hi,</b> I'm</p>
+   <h1><span class="first">Meet</span><span class="last">Sagar</span></h1>
+   <p class="lede">I build agents that play fair: self-play reinforcement learning, defences that keep LLM assistants from being hijacked, and honest evaluation. Fourth-year Computer Science at Brock University.</p>
+   <div class="row ctas"><a class="btn hot" href="resume.pdf" download>Download resume</a><a class="btn" href="#work">View projects</a></div>
+  </div>
+  <div class="roles"><span>AI / ML Developer</span><strong>Software<br>Engineer</strong></div>
+ </div>
+ <span class="cue" aria-hidden="true"></span>
+</section>
+<script>
+{ // parallax: photo drifts down, background word slides sideways as you scroll
+  const me=document.getElementById('me'), w=document.querySelector('.hero .bgword'), hero=document.getElementById('top');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches && innerWidth>860){
+    let t=false; addEventListener('scroll',()=>{ if(t) return; t=true; requestAnimationFrame(()=>{ t=false;
+      const y=Math.min(scrollY,hero.offsetHeight); me.style.transform=`translateY(${y*.18}px)`; w.style.transform=`translateX(${-y*.35}px)`; });},{passive:true});
+  }
+}
+</script>
+
+<style>
+.story{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.stagecol{position:sticky;top:76px;height:calc(100svh - 96px);max-height:760px;align-self:start}
+#stage{position:absolute;inset:0;border-radius:30px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#2a1610 0%,#120d0b 70%)}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage .fallback{position:absolute;inset:0;display:grid;place-items:center}
+#stage.live .fallback{display:none}
+#stage .tag{position:absolute;left:18px;bottom:16px;z-index:2;font-size:13px;color:var(--soft);background:#0e0c0bcc;padding:6px 12px;border-radius:999px}
+.steps{display:grid;padding-block:8vh 20vh}
+.step{min-height:68svh;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.step .yr{font:900 clamp(64px,8vw,112px)/.9 "Sofia Sans Condensed",sans-serif;color:transparent;-webkit-text-stroke:1.5px var(--red)}
+.step p{color:var(--soft);max-width:44ch}
+@media(max-width:860px){
+ .story{grid-template-columns:minmax(0,1fr)}
+ .stagecol{top:64px;height:44svh;z-index:1}
+ .steps{padding-top:2vh}.step{min-height:56svh}
+ .step>*{position:relative;z-index:2}.step{background:linear-gradient(transparent,var(--bg) 18%)}
+}
+</style>
+<section id="story" class="story" aria-label="My path so far">
+ <div class="stagecol">
+  <div id="stage" role="img" aria-label="3D Connect 6 board where two agents play each other">
+   <div class="glow" style="width:46%;height:46%;left:8%;top:10%;background:#ff4a1c"></div>
+   <div class="glow" style="width:34%;height:34%;right:6%;bottom:8%;background:#ff9a3c;opacity:.25"></div>
+   <div class="fallback"><svg viewBox="0 0 360 400" width="70%" aria-hidden="true"><rect x="10" y="10" width="340" height="380" rx="14" fill="#ff4a1c"/><g stroke="#3a120a" stroke-opacity=".6"><path d="M40 30v340M76 30v340M112 30v340M148 30v340M184 30v340M220 30v340M256 30v340M292 30v340M328 30v340M28 46h312M28 82h312M28 118h312M28 154h312M28 190h312M28 226h312M28 262h312M28 298h312M28 334h312M28 370h312"/></g><circle cx="148" cy="190" r="15" fill="#15100e"/><circle cx="184" cy="154" r="15" fill="#f6efe9"/><circle cx="112" cy="226" r="15" fill="#f6efe9"/><circle cx="184" cy="190" r="15" fill="#15100e"/></svg></div>
+   <span class="tag">Live: two copies of my v0 agent playing each other</span>
+  </div>
+ </div>
+ <div class="steps">
+  <div class="step rise"><span class="yr">2023</span><h3>Shipped my first site</h3><p>Developer apprentice at Csoft Technology in Ahmedabad: a fully responsive company website, reusable front-end components, and a rule-based support chatbot written in C.</p></div>
+  <div class="step rise"><span class="yr">2023</span><h3>Started at Brock</h3><p>Honours BSc in Computer Science. Reinforcement learning, AI, ethics in AI, operating systems, algorithms and software engineering.</p></div>
+  <div class="step rise"><span class="yr">2025</span><h3>Networking the hard way</h3><p>A multiplayer game over raw Java sockets, with my own parser for fixed 760-character frames and full state sync. Then a co-op term at the Ontario Public Service, working with release and service-design teams.</p></div>
+  <div class="step rise"><span class="yr">2026</span><h3>Algorithms that earn their results</h3><p>A genetic algorithm for the travelling salesman, then a fairness-aware classifier that cut bias gaps by 70–95% for under two points of accuracy.</p></div>
+  <div class="step rise"><span class="yr">Now</span><h3>Agents and their attackers</h3><p>Self-play deep RL for Connect 6, and a finished defence that keeps an LLM assistant useful while hidden instructions try to hijack it.</p><div class="row"><a class="btn" href="projects/prompt-injection.html">See the defence</a></div></div>
+ </div>
+</section>
+
+<style>
+.workhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.tile h3{font-size:30px}
+.tile p{color:var(--soft);font-size:15px}
+</style>
+<section class="band" id="work">
+ <div class="wrap">
+  <div class="workhead"><div><h2>Checkpoints</h2><p class="lede" style="margin-top:10px">Every project has its own page with a demo that runs in your browser. Scroll sideways.</p></div>
+   <div class="railnav" data-rail="rail"><button data-dir="-1" aria-label="Previous project">←</button><button data-dir="1" aria-label="Next project">→</button></div></div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Projects">
+   <a class="tile" href="projects/prompt-injection.html">
+    <div class="art"><svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="g1"><stop offset="0" stop-color="#ff4a1c" stop-opacity=".5"/><stop offset="1" stop-color="#ff4a1c" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="95" r="120" fill="url(#g1)"/><path d="M200 30l60 24v40c0 38-26 62-60 74-34-12-60-36-60-74V54z" fill="#1d1816" stroke="#ff4a1c" stroke-width="4"/><path d="M176 98l18 18 34-38" fill="none" stroke="#f6efe9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><g fill="#f6efe9" opacity=".35"><rect x="24" y="40" width="80" height="8" rx="4"/><rect x="24" y="60" width="60" height="8" rx="4"/><rect x="300" y="120" width="76" height="8" rx="4"/><rect x="310" y="140" width="56" height="8" rx="4"/></g></svg></div>
+    <div class="tags"><span>LLM agents</span><span>Security</span><span>AgentDojo</span><span>Completed</span></div>
+    <h3>Prompt-injection defence</h3><p>An assistant that reads documents, and a defence that stops hidden instructions without blocking real work.</p><span class="go">Try the attack lab →</span></a>
+   <a class="tile" href="projects/connect6.html">
+    <div class="art"><svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="0" y="0" width="400" height="190" fill="#ff4a1c"/><g stroke="#3a120a" stroke-opacity=".5"><path d="M20 0v190M60 0v190M100 0v190M140 0v190M180 0v190M220 0v190M260 0v190M300 0v190M340 0v190M380 0v190M0 15h400M0 55h400M0 95h400M0 135h400M0 175h400"/></g><g><circle cx="140" cy="95" r="16" fill="#15100e"/><circle cx="180" cy="95" r="16" fill="#15100e"/><circle cx="220" cy="95" r="16" fill="#15100e"/><circle cx="260" cy="95" r="16" fill="#15100e"/><circle cx="180" cy="55" r="16" fill="#f6efe9"/><circle cx="220" cy="135" r="16" fill="#f6efe9"/><circle cx="300" cy="95" r="16" fill="#f6efe9"/></g></svg></div>
+    <div class="tags"><span>Deep RL</span><span>PPO</span><span>Self-play</span><span>In progress</span></div>
+    <h3>Connect 6 agents</h3><p>Self-play actor-critic agents compared across PPO, A2C and a GRPO-style method. Play the current agent.</p><span class="go">Play the agent →</span></a>
+   <a class="tile" href="projects/fairness.html">
+    <div class="art"><svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M20 170C80 170 100 50 150 50s80 120 140 120" fill="#ff4a1c" fill-opacity=".85"/><path d="M90 170c60 0 80-110 130-110s70 110 160 110" fill="#f6efe9" fill-opacity=".55"/><path d="M20 170h360" stroke="#b3a79f"/></svg></div>
+    <div class="tags"><span>Responsible AI</span><span>Optimisation</span><span>Python</span></div>
+    <h3>Fairness-aware classifier</h3><p>A penalised logistic regression that cut fairness gaps by 70–95%. Drag the penalty and watch the trade-off.</p><span class="go">Open the demo →</span></a>
+   <a class="tile" href="projects/tsp.html">
+    <div class="art"><svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M40 60L110 30 190 50 260 20 350 55 330 120 250 160 170 140 90 165 50 120Z" fill="none" stroke="#ff4a1c" stroke-width="4" stroke-linejoin="round"/><g fill="#f6efe9"><circle cx="40" cy="60" r="6"/><circle cx="110" cy="30" r="6"/><circle cx="190" cy="50" r="6"/><circle cx="260" cy="20" r="6"/><circle cx="350" cy="55" r="6"/><circle cx="330" cy="120" r="6"/><circle cx="250" cy="160" r="6"/><circle cx="170" cy="140" r="6"/><circle cx="90" cy="165" r="6"/><circle cx="50" cy="120" r="6"/></g></svg></div>
+    <div class="tags"><span>Evolutionary</span><span>Optimisation</span><span>Python</span></div>
+    <h3>Genetic algorithm for TSP</h3><p>Tournament selection, Uniform Order Crossover and elitism. Tune it live and watch the convergence curve.</p><span class="go">Run the evolution →</span></a>
+   <a class="tile" href="projects/network-game.html">
+    <div class="art"><svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="30" y="60" width="80" height="70" rx="12" fill="#1d1816" stroke="#f6efe9" stroke-width="3"/><rect x="290" y="60" width="80" height="70" rx="12" fill="#1d1816" stroke="#f6efe9" stroke-width="3"/><rect x="160" y="40" width="80" height="110" rx="12" fill="#ff4a1c"/><g fill="#ff4a1c"><rect x="120" y="88" width="16" height="12" rx="3"/><rect x="264" y="88" width="16" height="12" rx="3"/></g><path d="M110 95h50M240 95h50" stroke="#b3a79f" stroke-dasharray="6 6" stroke-width="3"/></svg></div>
+    <div class="tags"><span>Java</span><span>Sockets</span><span>Systems</span></div>
+    <h3>Networked game</h3><p>Two clients, one server, fixed-size frames. A live simulation of the sync protocol over a lossy link.</p><span class="go">Open the simulation →</span></a>
+  </div>
+ </div>
+</section>
+
+<style>
+.nowgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px;align-items:start}
+.runs{display:grid;gap:14px}
+.run{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:18px 20px;display:grid;gap:10px}
+.run header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700}
+.run header span{font-weight:500;color:var(--soft);white-space:nowrap}
+.bar{height:12px;border-radius:999px;background:var(--bg2);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff7a52,#ff4a1c);border-radius:999px;box-shadow:0 0 18px #ff4a1c88}
+.bar.done i{background:var(--good);box-shadow:none}
+@media(max-width:760px){.nowgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="now" style="background:var(--bg2)">
+ <div class="wrap nowgrid">
+  <div class="rise"><h2>Runs in progress</h2><p class="lede" style="margin-top:12px">Bars move with the calendar toward each deadline.</p></div>
+  <div class="runs" id="runs"></div>
+ </div>
+</section>
+
+<section class="band contact" id="contact"><div class="wrap">
+ <h2>Let's talk Summer 2027.</h2>
+ <div style="display:grid;gap:14px">
+  <p>Full-time May to August 2027, part-time up to 24 hours a week during the school year. Ontario-based and open to relocating for the summer.</p>
+  <p class="mail" id="mail">kv23cr@brocku.ca</p>
+  <div class="row"><button class="btn" id="copyMail">Copy email</button><a class="btn" href="https://www.linkedin.com/in/meet-sagar040905/">LinkedIn</a><a class="btn" href="resume.pdf">Resume</a></div>
+ </div>
+</div></section>
+<footer class="band"><div class="wrap"><span>© 2026 Meet Sagar</span><span>Hand-built, hosted on GitHub Pages</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/c6.js"></script>
+<script src="js/hero3d.js"></script>
+<script src="js/site.js"></script>
+<script>
+{
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const d = s => { const [y, m, dd] = s.split('-').map(Number); return new Date(y, m - 1, dd); };
+  const fmt = dt => dt.toLocaleDateString('en-CA', {month: 'short', day: 'numeric', year: 'numeric'});
+  // [name, start, end]: edit these as your work changes
+  const RUNS = [
+    ['Prompt-injection defence', '2026-11-01', '2026-12-01'],
+    ['Connect 6 self-play agents (COSC 4P83)', '2026-11-24', '2026-12-13'],
+    ['Summer 2027 internship search', '2026-10-29', '2027-04-30']];
+  document.getElementById('runs').innerHTML = RUNS.map(([name, a, b]) => {
+    const s = d(a), e = d(b), pct = Math.max(0, Math.min(100, Math.round((today - s) / (e - s) * 100)));
+    return `<div class="run"><header>${name}<span>${pct >= 100 ? 'Completed' : pct + '% · ends ' + fmt(e)}</span></header><div class="bar${pct >= 100 ? ' done' : ''}"><i style="width:${pct}%"></i></div></div>`;
+  }).join('');
+}
+</script>
+</body>
+</html>

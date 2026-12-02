@@ -1,0 +1,105 @@
+/* VOICE   personal site, loud and confident: a one-person "about me" site in the style of the reference pin
+   IDEA    an ML lab at night: Meet is the run, projects are checkpoints, the 3D board is the live eval
+   PICTURE a real-time 3D Connect 6 board that plays itself and turns as you scroll; a particle sphere on project pages
+   COLOUR  near-black #0e0c0b ground, warm white ink, vermilion #ff4a1c as the one hot colour, glow orbs behind 3D
+   TYPE    Sofia Sans Condensed 900 uppercase for display, Instrument Sans for text
+   LAYOUT  huge headline over the 3D stage; sticky scroll story; horizontal snap rail of projects; phone stacks */
+:root{color-scheme:dark;--bg:#0e0c0b;--bg2:#171311;--card:#1d1816;--ink:#f6efe9;--soft:#b3a79f;--line:#2e2522;--red:#ff4a1c;--red2:#ff7a52;--good:#5fd38d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",system-ui,sans-serif;font-weight:900;line-height:.95;letter-spacing:-.01em;margin:0;text-transform:uppercase;text-wrap:balance}
+h1{font-size:clamp(56px,11vw,168px)}h2{font-size:clamp(40px,6vw,84px)}h3{font-size:clamp(26px,2.6vw,34px)}
+h1 em,h2 em{font-style:normal;color:var(--red)}
+p{margin:0}a{color:inherit}
+img,canvas,video{max-width:100%}
+.band{padding-block:clamp(48px,7vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--soft);max-width:60ch}
+.muted{color:var(--soft)}.small{font-size:14px}
+.note{font-size:13px;color:var(--soft)}
+
+/* buttons and chips */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 15px/1 "Instrument Sans",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.hot{background:var(--red);border-color:var(--red);color:#fff}.btn.hot:hover{background:var(--red2);border-color:var(--red2)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);font-size:14px;font-weight:600}
+.chip b{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+.nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-block:12px}
+.logo{display:flex;align-items:center;gap:10px;font:900 24px/1 "Sofia Sans Condensed",sans-serif;text-transform:uppercase;text-decoration:none}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 16px var(--red)}
+.links{display:flex;gap:2px 20px;flex-wrap:wrap;margin-left:auto;font-weight:600;font-size:15px}
+.links a{text-decoration:none;padding:10px 0;color:var(--soft)}.links a:hover,.links a[aria-current=page]{color:var(--ink)}
+.links a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--red)}
+@media(max-width:640px){.links{order:3;width:100%;margin-left:0;gap:0 16px;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}.nav .btn{margin-left:auto}}
+
+/* scroll reveal: complete at rest, animated only where scroll timelines exist */
+@supports (animation-timeline: view()){
+ .rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+ @keyframes rise{from{opacity:.15;transform:translateY(48px) scale(.98)}to{opacity:1;transform:none}}
+}
+
+/* horizontal snap rail */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,420px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--red) var(--bg2)}
+.rail>*{scroll-snap-align:start}
+.railnav{display:flex;gap:8px}.railnav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.railnav button:hover{background:var(--ink);color:var(--bg)}
+
+/* project tiles */
+.tile{position:relative;display:flex;flex-direction:column;gap:12px;min-height:430px;border-radius:26px;padding:24px;background:var(--card);border:1px solid var(--line);text-decoration:none;overflow:hidden;transition:transform .35s,border-color .35s}
+.tile:hover{transform:translateY(-6px);border-color:var(--red)}
+.tile .art{height:190px;border-radius:18px;background:var(--bg);position:relative;overflow:hidden}
+.tile .art svg{position:absolute;inset:0;width:100%;height:100%}
+.tile .go{margin-top:auto;font-weight:700;color:var(--red)}
+.big{font:900 clamp(40px,5vw,64px)/.95 "Sofia Sans Condensed",sans-serif;text-transform:uppercase;color:var(--red)}
+
+/* glow orbs behind 3D */
+.glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
+
+/* panels used by demos */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,2.4vw,28px)}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px}
+.stat div{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.stat b{display:block;font:900 32px/1 "Sofia Sans Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--soft)}
+label.ctl{display:grid;gap:6px;font-size:14px;font-weight:600}
+label.ctl output{font-variant-numeric:tabular-nums;color:var(--red2);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--red);height:28px}
+select,input[type=text]{font:16px "Instrument Sans",sans-serif;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
+.fig{position:relative;min-height:300px}.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:600 13px "Instrument Sans",sans-serif;fill:var(--soft)}
+pre,.scroll{overflow-x:auto}
+
+/* project page header */
+.phead{position:relative;overflow:hidden}
+.phead .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center}
+.phead canvas.sphere{width:100%;aspect-ratio:1;max-height:440px}
+.crumbs{font-size:14px;color:var(--soft);margin-bottom:18px}.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink)}
+@media(max-width:860px){.phead .wrap{grid-template-columns:minmax(0,1fr)}.phead canvas.sphere{max-height:300px}}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.points{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.points li{padding-left:22px;position:relative}.points li::before{content:"";position:absolute;left:0;top:.65em;width:10px;height:10px;border-radius:50%;background:var(--red)}
+
+/* next project + contact + footer */
+.next{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;text-decoration:none;border-top:1px solid var(--line);padding-top:28px}
+.next h2{transition:color .25s}.next:hover h2{color:var(--red)}
+.contact{background:var(--red);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.contact h2{font-size:clamp(52px,9vw,128px)}
+.contact .btn{border-color:#fff;color:#fff}.contact .btn:hover{background:#fff;color:var(--red)}
+.mail{font:700 clamp(20px,2.4vw,26px)/1.2 "Instrument Sans",sans-serif;overflow-wrap:anywhere;user-select:all}
+@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{padding-block:22px;font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+[hidden]{display:none!important}

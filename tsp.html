@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genetic Algorithm TSP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header class="nav band" style="padding-block:0"><div class="wrap">
+ <a class="logo" href="../index.html"><i></i>Meet Sagar</a>
+ <nav class="links" aria-label="Pages"><a href="../index.html">Home</a><a href="../index.html#work" aria-current="page">Projects</a><a href="connect6.html">Play</a><a href="../about.html">About</a><a href="#contact">Contact</a></nav>
+ <a class="btn hot" href="../resume.pdf">Resume</a>
+</div></header>
+
+<style>
+.gahead{display:grid;gap:18px}
+.ga{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
+.map{position:relative;aspect-ratio:16/10;border-radius:24px;background:radial-gradient(120% 100% at 30% 20%,#2a1610,#120d0b);border:1px solid var(--line);overflow:hidden}
+.map canvas{position:absolute;inset:0;width:100%;height:100%}
+.ctls{display:grid;gap:16px;align-content:start}
+@media(max-width:860px){.ga{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="padding-bottom:32px">
+ <div class="wrap gahead">
+  <div class="crumbs"><a href="../index.html#work">Projects</a> / Genetic algorithm</div>
+  <h1 style="font-size:clamp(48px,8vw,112px)">Evolution, <em>live.</em></h1>
+  <p class="lede">My genetic algorithm for the travelling salesman problem, rewritten in JavaScript so you can tune it while it runs. The original, in Python, benchmarked these same knobs.</p>
+  <div class="ga">
+   <div class="map"><canvas id="tsp" aria-label="Best tour found so far"></canvas></div>
+   <div class="panel ctls">
+    <div class="stat"><div><b id="gen">0</b><span>Generation</span></div><div><b id="best">-</b><span>Best tour length</span></div></div>
+    <label class="ctl" for="nCities">Cities <output id="nCitiesO">40</output><input id="nCities" type="range" min="15" max="80" step="5" value="40"></label>
+    <label class="ctl" for="pop">Population <output id="popO">150</output><input id="pop" type="range" min="30" max="400" step="10" value="150"></label>
+    <label class="ctl" for="cx">Crossover rate <output id="cxO">0.90</output><input id="cx" type="range" min="0.5" max="1" step="0.05" value="0.9"></label>
+    <label class="ctl" for="mut">Mutation rate <output id="mutO">0.30</output><input id="mut" type="range" min="0" max="0.8" step="0.05" value="0.3"></label>
+    <label class="ctl" for="elite">Elites kept <output id="eliteO">4</output><input id="elite" type="range" min="0" max="12" step="1" value="4"></label>
+    <div class="row"><button class="btn hot" id="run">Pause</button><button class="btn" id="restart">Restart</button><button class="btn" id="newCities">New cities</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--bg2)">
+ <div class="wrap split">
+  <div><h2>Convergence</h2><p class="lede" style="margin-top:12px">Best tour length per generation. Change a setting and restart to compare runs: the last three stay on the chart.</p></div>
+  <div class="panel"><div class="fig" style="min-height:320px"><svg id="conv" role="img" aria-label="Best tour length over generations"></svg></div></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap split rise">
+  <h2>What's inside</h2>
+  <ul class="points">
+   <li><b>Tournament selection.</b> Pick three tours at random and breed the shortest: pressure toward good tours without losing diversity.</li>
+   <li><b>Uniform Order Crossover.</b> A random mask keeps some cities in place from one parent and fills the rest in the other parent's order, so every child is a valid tour.</li>
+   <li><b>Repair.</b> In the original, repair procedures guarantee every child visits each city exactly once.</li>
+   <li><b>Mutation.</b> This demo reverses a random stretch of the tour (a 2-opt move), which untangles crossing routes.</li>
+   <li><b>Elitism.</b> The best few tours survive unchanged, so the best length never gets worse.</li>
+   <li><b>Benchmarking.</b> In the original I compared crossover rates, mutation probabilities and elitism strategies with statistical analysis; the sliders here are the same knobs.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="band"><div class="wrap"><a class="next" href="network-game.html"><span class="muted">Next project</span><h2>Networked game →</h2></a></div></section>
+<section class="band contact" id="contact"><div class="wrap"><h2>Let's talk Summer 2027.</h2><div style="display:grid;gap:14px"><p class="mail" id="mail">kv23cr@brocku.ca</p><div class="row"><button class="btn" id="copyMail">Copy email</button><a class="btn" href="https://www.linkedin.com/in/meet-sagar040905/">LinkedIn</a><a class="btn" href="../resume.pdf">Resume</a></div></div></div></section>
+<footer class="band"><div class="wrap"><span>© 2026 Meet Sagar</span><a href="../index.html">Back to home</a></div></footer>
+<script src="../js/site.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const cv = $('tsp'), ctx = cv.getContext('2d'), conv = $('conv');
+  let cities = [], pop = [], gen = 0, running = true, hist = [], past = [];
+  const P = () => ({n: +$('nCities').value, pop: +$('pop').value, cx: +$('cx').value, mut: +$('mut').value, elite: +$('elite').value});
+  const len = t => { let s = 0; for (let k = 0; k < t.length; k++) { const a = cities[t[k]], b = cities[t[(k + 1) % t.length]]; s += Math.hypot(a[0] - b[0], a[1] - b[1]); } return s; };
+  const shuffle = a => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+  const pick = () => { let b = null; for (let k = 0; k < 3; k++) { const c = pop[Math.floor(Math.random() * pop.length)]; if (!b || c.f < b.f) b = c; } return b; };
+  function uox(p1, p2) {
+    const n = p1.length, child = new Array(n).fill(-1), used = new Set();
+    for (let k = 0; k < n; k++) if (Math.random() < 0.5) { child[k] = p1[k]; used.add(p1[k]); }
+    let j = 0; for (const g of p2) if (!used.has(g)) { while (child[j] !== -1) j++; child[j] = g; }
+    return child;
+  }
+  function mutate(t, rate) {
+    if (Math.random() < rate) { let a = Math.floor(Math.random() * t.length), b = Math.floor(Math.random() * t.length); if (a > b) [a, b] = [b, a]; const seg = t.slice(a, b + 1).reverse(); t.splice(a, seg.length, ...seg); }
+    return t;
+  }
+  function evalPop() { pop.forEach(t => t.f = len(t)); pop.sort((a, b) => a.f - b.f); }
+  function restart(keepHistory = true) {
+    if (keepHistory && hist.length > 5) { past.unshift(hist); past = past.slice(0, 2); }
+    const p = P(); pop = Array.from({length: p.pop}, () => shuffle([...Array(cities.length).keys()])); gen = 0; hist = []; evalPop(); hist.push(pop[0].f);
+  }
+  function newCities() { const n = P().n; cities = Array.from({length: n}, () => [0.05 + Math.random() * 0.9, 0.07 + Math.random() * 0.86]); past = []; restart(false); }
+  function step() {
+    const p = P(), next = pop.slice(0, p.elite).map(t => { const c = t.slice(); c.f = t.f; return c; });
+    while (next.length < p.pop) { const a = pick(), b = pick(); next.push(mutate(Math.random() < p.cx ? uox(a, b) : a.slice(), p.mut)); }
+    pop = next; evalPop(); gen++; hist.push(pop[0].f);
+  }
+  function drawMap() {
+    const dpr = devicePixelRatio || 1, W = Math.round(cv.clientWidth * dpr), H = Math.round(cv.clientHeight * dpr);
+    if (cv.width !== W) { cv.width = W; cv.height = H; }
+    ctx.clearRect(0, 0, W, H);
+    const t = pop[0]; ctx.lineWidth = 3 * dpr; ctx.strokeStyle = '#ff4a1c'; ctx.lineJoin = 'round'; ctx.shadowColor = '#ff4a1c'; ctx.shadowBlur = 14 * dpr;
+    ctx.beginPath(); t.forEach((g, k) => { const [x, y] = cities[g]; k ? ctx.lineTo(x * W, y * H) : ctx.moveTo(x * W, y * H); }); ctx.closePath(); ctx.stroke();
+    ctx.shadowBlur = 0; ctx.fillStyle = '#f6efe9';
+    cities.forEach(([x, y]) => { ctx.beginPath(); ctx.arc(x * W, y * H, 4.5 * dpr, 0, 7); ctx.fill(); });
+    $('gen').textContent = gen; $('best').textContent = (t.f * 100).toFixed(1);
+  }
+  function drawConv() {
+    const W = conv.clientWidth, H = conv.clientHeight; if (!W || hist.length < 2) return;
+    const L = 46, R = 14, T = 14, B = 32, all = [hist, ...past];
+    const gmax = Math.max(...all.map(h => h.length - 1), 10), vals = all.flat(), y1 = Math.max(...vals), y0 = Math.min(...vals) * 0.97;
+    const X = g => L + g / gmax * (W - L - R), Y = v => H - B - (v - y0) / (y1 - y0 || 1) * (H - T - B);
+    const line = (h, c, w, o) => `<path d="${h.map((v, g) => (g ? 'L' : 'M') + X(g).toFixed(1) + ',' + Y(v).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="${w}" opacity="${o}"/>`;
+    let s = '';
+    for (let k = 0; k <= 3; k++) { const v = y0 + (y1 - y0) * k / 3; s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2e2522"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${(v * 100).toFixed(0)}</text>`; }
+    s += `<text x="${W - R}" y="${H - 8}" text-anchor="end">Generation ${gmax}</text><text x="${L}" y="${H - 8}">0</text>`;
+    past.forEach((h, i) => { s += line(h, '#b3a79f', 2, i ? 0.35 : 0.6); });
+    s += line(hist, '#ff4a1c', 3, 1);
+    conv.innerHTML = s;
+  }
+  ['nCities', 'pop', 'cx', 'mut', 'elite'].forEach(id => { const el = $(id); const o = $(id + 'O'); const show = () => { o.textContent = (+el.value) % 1 ? (+el.value).toFixed(2) : el.value; }; el.addEventListener('input', show); show(); });
+  $('nCities').addEventListener('change', newCities);
+  $('pop').addEventListener('change', () => restart());
+  $('run').addEventListener('click', () => { running = !running; $('run').textContent = running ? 'Pause' : 'Run'; });
+  $('restart').addEventListener('click', () => restart());
+  $('newCities').addEventListener('click', newCities);
+  const convObs = new ResizeObserver(drawConv); convObs.observe(conv);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  newCities();
+  if (reduce) { for (let k = 0; k < 500; k++) step(); running = false; $('run').textContent = 'Run'; }
+  let frame = 0;
+  (function loop() {
+    if (running && gen < 3000) for (let k = 0; k < 2; k++) step();
+    drawMap(); if (frame++ % 6 === 0) drawConv();
+    requestAnimationFrame(loop);
+  })();
+}
+</script>
+</body>
+</html>

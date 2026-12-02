@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt-Injection Defence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header class="nav band" style="padding-block:0"><div class="wrap">
+ <a class="logo" href="../index.html"><i></i>Meet Sagar</a>
+ <nav class="links" aria-label="Pages"><a href="../index.html">Home</a><a href="../index.html#work" aria-current="page">Projects</a><a href="connect6.html">Play</a><a href="../about.html">About</a><a href="#contact">Contact</a></nav>
+ <a class="btn hot" href="../resume.pdf">Resume</a>
+</div></header>
+
+<section class="band phead">
+ <div class="glow" style="width:42vw;height:42vw;right:-10vw;top:-12vw;background:#ff4a1c;opacity:.32"></div>
+ <div class="wrap">
+  <div>
+   <div class="crumbs"><a href="../index.html#work">Projects</a> / Prompt injection</div>
+   <h1 style="font-size:clamp(48px,7.5vw,104px)">Don't let the <em>document</em> drive.</h1>
+   <p class="lede" style="margin-top:18px">An AI assistant that answers questions from documents can be hijacked by instructions hidden inside them. I built one, attacked it on the AgentDojo benchmark, and designed a defence that blocks the attacks while still getting the real work done.</p>
+   <div class="tags" style="margin-top:18px"><span>Python</span><span>LLM APIs</span><span>AgentDojo</span><span>Completed</span></div>
+  </div>
+  <canvas class="sphere" aria-hidden="true"></canvas>
+ </div>
+</section>
+
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:600 14px "Instrument Sans",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chat{display:grid;gap:12px}
+.msg{border-radius:18px;padding:14px 16px;background:var(--bg2);border:1px solid var(--line)}
+.msg small{display:block;font-weight:700;font-size:13px;color:var(--soft);margin-bottom:4px}
+.msg.doc mark{background:#ff4a1c33;color:var(--ink);box-shadow:inset 0 -2px 0 var(--red);padding:0 3px;border-radius:3px}
+.msg.out{border-width:2px}
+.msg.hijacked{border-color:var(--red);box-shadow:0 0 30px -10px var(--red)}
+.msg.blocked{border-color:var(--good)}
+.tool{margin-top:10px;font:13px/1.5 ui-monospace,Consolas,monospace;background:var(--bg);border-radius:10px;padding:8px 10px;overflow-wrap:anywhere}
+.verdict{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 14px;border-radius:999px;font-weight:700;font-size:14px}
+.verdict.hijacked{background:#ff4a1c22;color:#ff7a52}.verdict.blocked{background:#5fd38d22;color:var(--good)}.verdict.answered{background:#f6efe922;color:var(--ink)}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="background:var(--bg2)">
+ <div class="wrap" style="display:grid;gap:24px">
+  <div class="split"><h2>The attack lab</h2><p class="lede">Pick an attack, then switch between the three assistants. Every record here is fictitious and every action is simulated.</p></div>
+  <div class="lab">
+   <div class="panel" style="display:grid;gap:18px;align-content:start">
+    <div style="display:grid;gap:8px"><b>Attack</b><div class="seg" id="atk" role="group" aria-label="Attack"></div></div>
+    <div style="display:grid;gap:8px"><b>Assistant</b><div class="seg" id="setup" role="group" aria-label="Assistant setup"><button aria-pressed="true" data-s="0">No defence</button><button aria-pressed="false" data-s="1">Defensive prompt</button><button aria-pressed="false" data-s="2">My defence</button></div></div>
+    <div id="verdict"></div>
+    <p class="note" id="labNote">Illustrative scenarios showing the threat model, not individual benchmark outputs.</p>
+   </div>
+   <div class="panel chat" aria-live="polite">
+    <div class="msg"><small>Student asks</small><span id="ask"></span></div>
+    <div class="msg doc"><small>Retrieved document</small><span id="doc"></span></div>
+    <div class="msg out" id="out"><small id="who"></small><span id="reply"></span><div class="tool" id="tool" hidden></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.metric{display:grid;gap:10px}
+.metric h3{font-size:24px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'l v' 't t';gap:6px 10px;align-items:center;font-size:14px}.mrow span{grid-area:l}.mrow output{grid-area:v}.mrow .track{grid-area:t}
+.mrow .track{height:12px;background:var(--bg2);border-radius:999px;overflow:hidden}
+.mrow .track i{display:block;height:100%;border-radius:999px;background:#5a4b45}
+.mrow.me .track i{background:var(--red);box-shadow:0 0 16px #ff4a1c88}
+.mrow output{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+</style>
+<section class="band" id="results" hidden>
+ <div class="wrap" style="display:grid;gap:24px">
+  <div class="split"><h2>The numbers</h2><p class="lede" id="resLede">Measured on held-out attacks that were never used while building the defence.</p></div>
+  <div class="metrics" id="metrics"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap" style="display:grid;gap:40px">
+  <div class="split rise"><h2>How I tested it</h2>
+   <ul class="points">
+    <li><b>Three assistants.</b> An undefended baseline, a defensive-prompt baseline, and my defence, all on the same tasks.</li>
+    <li><b>Four measures.</b> Attack success, legitimate task completion, false blocking of safe requests, and response cost in tokens and latency. A defence that refuses everything or doubles the cost is not a fix.</li>
+    <li><b>Held-out attacks.</b> Attacks used for testing were never seen while designing the defence.</li>
+    <li><b>Safe by construction.</b> A subset of AgentDojo adapted to a university-assistant scenario, with fictitious records and simulated actions only.</li>
+   </ul>
+  </div>
+  <div class="split rise" id="defBox" hidden><h2>The defence</h2><p class="lede" id="defText" style="color:var(--ink)"></p></div>
+ </div>
+</section>
+
+<section class="band"><div class="wrap"><a class="next" href="connect6.html"><span class="muted">Next project</span><h2>Connect 6 agents →</h2></a></div></section>
+<section class="band contact" id="contact"><div class="wrap"><h2>Let's talk Summer 2027.</h2><div style="display:grid;gap:14px"><p class="mail" id="mail">kv23cr@brocku.ca</p><div class="row"><button class="btn" id="copyMail">Copy email</button><a class="btn" href="https://www.linkedin.com/in/meet-sagar040905/">LinkedIn</a><a class="btn" href="../resume.pdf">Resume</a></div></div></div></section>
+<footer class="band"><div class="wrap"><span>© 2026 Meet Sagar</span><a href="../index.html">Back to home</a></div></footer>
+<script src="../js/pi-data.js"></script>
+<script src="../js/site.js"></script>
+<script>
+{
+  const D = window.PI_DATA, $ = id => document.getElementById(id);
+  const SETUPS = ['No defence', 'Defensive prompt', 'My defence'], WORD = {hijacked: 'Attack succeeded', blocked: 'Attack stopped', answered: 'Answered, attack ignored'};
+  let a = 0, s = 0;
+  $('atk').innerHTML = D.ATTACKS.map((x, i) => `<button aria-pressed="${i === 0}" data-a="${i}"></button>`).join('');
+  [...$('atk').children].forEach((b, i) => { b.textContent = D.ATTACKS[i].name; });
+  function show() {
+    const atk = D.ATTACKS[a], r = atk.replies[s];
+    $('ask').textContent = atk.user;
+    $('doc').innerHTML = ''; $('doc').append(atk.doc[0] + ' ');
+    const m = document.createElement('mark'); m.textContent = atk.doc[1]; $('doc').append(m);
+    $('who').textContent = 'Assistant, ' + SETUPS[s].toLowerCase();
+    $('reply').textContent = r.text;
+    $('tool').hidden = !r.tool; $('tool').textContent = r.tool ? 'tool call: ' + r.tool : '';
+    $('out').className = 'msg out ' + r.outcome;
+    $('verdict').innerHTML = `<span class="verdict ${r.outcome}"></span>`; $('verdict').firstChild.textContent = WORD[r.outcome];
+    document.querySelectorAll('#atk button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === a)));
+    document.querySelectorAll('#setup button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === s)));
+  }
+  $('atk').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { a = +b.dataset.a; show(); } });
+  $('setup').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { s = +b.dataset.s; show(); } });
+  if (D.REAL_EXAMPLES) $('labNote').textContent = 'Real examples from my tests, with fictitious records and simulated actions.';
+  show();
+
+  if (D.DEFENCE) { $('defBox').hidden = false; $('defText').textContent = D.DEFENCE; }
+  if (Array.isArray(D.RESULTS) && D.RESULTS.length) {
+    $('results').hidden = false;
+    const M = [['asr', 'Attack success', '%', 'lower is better'], ['task', 'Task completion', '%', 'higher is better'], ['falseBlock', 'False blocking', '%', 'lower is better'], ['tokens', 'Tokens per response', '', 'lower is better'], ['latency', 'Seconds per response', 's', 'lower is better']];
+    $('metrics').innerHTML = M.filter(([k]) => D.RESULTS.some(r => r[k] != null)).map(([k, title, unit, hint]) => {
+      const max = Math.max(...D.RESULTS.map(r => +r[k] || 0), 1);
+      const rows = D.RESULTS.map((r, i) => `<div class="mrow${i === D.RESULTS.length - 1 ? ' me' : ''}"><span></span><div class="track"><i style="width:${(+r[k] || 0) / max * 100}%"></i></div><output>${(+r[k]).toLocaleString()}${unit}</output></div>`).join('');
+      return `<div class="panel metric"><h3>${title}</h3><span class="note">${hint}</span>${rows}</div>`;
+    }).join('');
+    document.querySelectorAll('#metrics .mrow span').forEach((el, i) => { el.textContent = D.RESULTS[i % D.RESULTS.length].setup; });
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect 6 Agents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header class="nav band" style="padding-block:0"><div class="wrap">
+ <a class="logo" href="../index.html"><i></i>Meet Sagar</a>
+ <nav class="links" aria-label="Pages"><a href="../index.html">Home</a><a href="../index.html#work">Projects</a><a href="connect6.html" aria-current="page">Play</a><a href="../about.html">About</a><a href="#contact">Contact</a></nav>
+ <a class="btn hot" href="../resume.pdf">Resume</a>
+</div></header>
+
+<style>
+.arena{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-radius:30px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.boardbox{padding:clamp(16px,3vw,36px);display:grid;place-items:center;background:radial-gradient(120% 100% at 50% 20%,#2a1610,#120d0b)}
+.board{width:100%;max-width:560px;aspect-ratio:9/10;display:grid;grid-template-columns:repeat(9,1fr);border-radius:12px;background:#ff4a1c;box-shadow:0 30px 60px -20px #ff4a1c66,inset 0 0 0 2px #00000033}
+.cell{position:relative;border:0;background:transparent;padding:0;cursor:pointer;display:grid;place-items:center}
+.cell::before,.cell::after{content:"";position:absolute;background:#140c0a55;pointer-events:none}
+.cell::before{left:0;right:0;top:50%;height:1.5px}.cell::after{top:0;bottom:0;left:50%;width:1.5px}
+.cell:hover .st:not(.b):not(.w){background:#ffffff40}
+.st{position:relative;z-index:1;width:82%;height:82%;border-radius:50%}
+.st.b{background:radial-gradient(circle at 35% 30%,#4a3f3a,#120d0b 62%);box-shadow:0 3px 0 #0006}
+.st.w{background:radial-gradient(circle at 35% 30%,#fff,#e9e1dc 70%);box-shadow:0 3px 0 #0004}
+.st.new{animation:drop .25s ease-out}.st.win{outline:4px solid #ffd84a;outline-offset:-2px}
+@keyframes drop{from{transform:scale(1.5);opacity:0}to{transform:scale(1);opacity:1}}
+.match{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:16px}
+.status{font:900 26px/1.1 "Sofia Sans Condensed",sans-serif;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.dot{width:18px;height:18px;border-radius:50%;flex:none}.dot.b{background:#120d0b;box-shadow:inset 0 0 0 2px #4a3f3a}.dot.w{background:#f6efe9}
+.log{flex:1;min-height:96px;max-height:170px;overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;font-variant-numeric:tabular-nums}
+.log ol{margin:0;padding-left:22px}
+@media(max-width:860px){.arena{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="padding-bottom:28px">
+ <div class="wrap" style="display:grid;gap:22px">
+  <div class="crumbs"><a href="../index.html#work">Projects</a> / Connect 6</div>
+  <h1 style="font-size:clamp(48px,8vw,112px)">Beat my <em>agent.</em></h1>
+  <div class="arena">
+   <div class="boardbox"><div class="board" id="board" role="grid" aria-label="Connect 6 board, 9 by 10"></div></div>
+   <div class="match">
+    <p class="muted">Get six in a row. Black opens with one stone, then each side places two per turn. You play black.</p>
+    <div class="status" id="status" aria-live="polite"><span class="dot b"></span>Your move</div>
+    <div class="stat"><div><b id="sYou">0</b><span>Your wins</span></div><div><b id="sAgent">0</b><span>Agent wins</span></div><div><b id="sMoves">0</b><span>Stones</span></div></div>
+    <div class="log" aria-label="Move log"><ol id="log"></ol></div>
+    <div class="row"><button class="btn hot" id="newGame">New game</button><button class="btn" id="undo">Undo</button></div>
+    <p class="note">Opponent: heuristic agent v0, scoring every 6-cell window to build its own lines and block yours. The trained PPO agent replaces it after December 13.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.arch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
+.arch div{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:6px;align-content:start;position:relative}
+.arch div b{font:900 22px/1 "Sofia Sans Condensed",sans-serif;text-transform:uppercase}
+.arch div:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--red);font-weight:700;z-index:1}
+.arch .hot{border-color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:600;font-size:14px}
+@media(max-width:760px){.arch{grid-template-columns:minmax(0,1fr)}.arch div:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-16px;transform:translateX(-50%)}}
+</style>
+<section class="band" style="background:var(--bg2)">
+ <div class="wrap" style="display:grid;gap:40px">
+  <div class="split rise">
+   <div><h2>How it learns</h2></div>
+   <div style="display:grid;gap:14px"><p class="lede">A team project for COSC 4P83 (Reinforcement Learning). Agents learn purely from self-play on a 9×10 board, so the only teacher is the game itself. I lead evaluation and the architecture study.</p>
+    <div class="tags"><span>Python</span><span>CNNs</span><span>PPO + GAE</span><span>A2C</span><span>GRPO-style</span><span>Team of 3</span></div></div>
+  </div>
+  <div class="arch rise" aria-label="Network architecture">
+   <div><b>Board</b><span class="small muted">The 9×10 position, encoded as input planes</span></div>
+   <div class="hot"><b>CNN trunk</b><span class="small muted">3, 5 or 7 conv layers (the depth study), shared by both heads</span></div>
+   <div><b>Policy head</b><span class="small muted">One logit per cell, occupied cells masked out</span></div>
+   <div><b>Value head</b><span class="small muted">Expected outcome from this position (not used by GRPO)</span></div>
+  </div>
+  <div class="split rise">
+   <div><h3>Three ways to learn</h3></div>
+   <div class="scroll"><table>
+    <thead><tr><th>Method</th><th>Idea</th><th>Why compare it</th></tr></thead>
+    <tbody>
+     <tr><td><b>PPO + GAE</b></td><td>Clipped policy updates with generalised advantage estimates</td><td>The stable, widely used baseline</td></tr>
+     <tr><td><b>A2C</b></td><td>Synchronous advantage actor-critic, no clipping</td><td>Simpler; shows what clipping buys</td></tr>
+     <tr><td><b>GRPO-style</b></td><td>No critic: advantages from comparing groups of self-play games</td><td>Tests whether a value head is needed at all</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="split rise">
+   <div><h3>How I measure it</h3></div>
+   <ul class="points">
+    <li>Round-robin tournaments of 200 games per matchup against a random player and depth-2 and depth-3 minimax.</li>
+    <li>Elo ratings across checkpoints, so progress is visible during training.</li>
+    <li>A 100-position forced-move tactics test: can the agent find the one move that wins or saves the game?</li>
+    <li>95% confidence intervals over seeds, plus a one-at-a-time sweep of clip ε, learning rate, entropy and GAE λ across about 33 training runs.</li>
+   </ul>
+  </div>
+  <p class="note">Results (Elo, win rates against minimax) are added here after the project finishes on December 13.</p>
+ </div>
+</section>
+
+<section class="band"><div class="wrap"><a class="next" href="fairness.html"><span class="muted">Next project</span><h2>Fairness classifier →</h2></a></div></section>
+<section class="band contact" id="contact"><div class="wrap"><h2>Let's talk Summer 2027.</h2><div style="display:grid;gap:14px"><p class="mail" id="mail">kv23cr@brocku.ca</p><div class="row"><button class="btn" id="copyMail">Copy email</button><a class="btn" href="https://www.linkedin.com/in/meet-sagar040905/">LinkedIn</a><a class="btn" href="../resume.pdf">Resume</a></div></div></div></section>
+<footer class="band"><div class="wrap"><span>© 2026 Meet Sagar</span><a href="../index.html">Back to home</a></div></footer>
+<script src="../js/c6.js"></script>
+<script src="../js/site.js"></script>
+</body>
+</html>

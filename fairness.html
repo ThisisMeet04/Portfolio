@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fairness Classifier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header class="nav band" style="padding-block:0"><div class="wrap">
+ <a class="logo" href="../index.html"><i></i>Meet Sagar</a>
+ <nav class="links" aria-label="Pages"><a href="../index.html">Home</a><a href="../index.html#work" aria-current="page">Projects</a><a href="connect6.html">Play</a><a href="../about.html">About</a><a href="#contact">Contact</a></nav>
+ <a class="btn hot" href="../resume.pdf">Resume</a>
+</div></header>
+
+<section class="band phead">
+ <div class="glow" style="width:40vw;height:40vw;right:-8vw;top:-10vw;background:#ff4a1c;opacity:.3"></div>
+ <div class="wrap">
+  <div>
+   <div class="crumbs"><a href="../index.html#work">Projects</a> / Fairness</div>
+   <h1 style="font-size:clamp(48px,7.5vw,104px)">Fair without <em>losing</em> accuracy.</h1>
+   <p class="lede" style="margin-top:18px">Soft-Gap Penalised Logistic Regression: a bias-mitigation method I designed for a health-screening task, with the fairness penalty and its gradient derived by hand.</p>
+   <div class="row" style="margin-top:22px"><span class="big" style="font-size:clamp(44px,5vw,72px)">70–95%</span><span class="muted" style="max-width:24ch">smaller fairness gaps for 0.014–0.020 balanced accuracy, on a 16,000-record benchmark</span></div>
+  </div>
+  <canvas class="sphere" aria-hidden="true"></canvas>
+ </div>
+</section>
+
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px}
+.ctlbox{display:grid;gap:18px;align-content:start}
+.groups{display:grid;gap:10px}
+.grp{display:grid;grid-template-columns:7em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14px}
+.grp .track{height:16px;background:var(--bg2);border-radius:999px;overflow:hidden}
+.grp .track i{display:block;height:100%;border-radius:999px;transition:width .35s}
+.grp output{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.presets{display:flex;flex-wrap:wrap;gap:6px}.presets button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:600 14px "Instrument Sans",sans-serif;cursor:pointer}
+.presets button:hover{border-color:var(--red)}
+@media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="background:var(--bg2)">
+ <div class="wrap" style="display:grid;gap:24px">
+  <div class="split"><h2>Drag the penalty</h2><p class="lede">This trains the same model in your browser, from scratch, every time you move the slider. The sensitive attribute is never an input: the penalty only shapes how the weights are learned.</p></div>
+  <div class="lab">
+   <div class="panel ctlbox">
+    <label class="ctl" for="lam">Fairness penalty λ <output id="lamOut">0</output><input id="lam" type="range" min="0" max="6" step="0.25" value="0"></label>
+    <div class="presets"><button data-l="0">Plain logistic regression</button><button data-l="2">Balanced</button><button data-l="5">Strict</button></div>
+    <div class="stat"><div><b id="mAcc">-</b><span>Balanced accuracy</span></div><div><b id="mDP">-</b><span>Selection-rate gap</span></div><div><b id="mEO">-</b><span>True-positive gap</span></div></div>
+    <div class="groups" aria-label="Share flagged for screening, by group">
+     <div class="grp"><span>Group A flagged</span><div class="track"><i id="gA" style="background:#ff4a1c"></i></div><output id="gAv">-</output></div>
+     <div class="grp"><span>Group B flagged</span><div class="track"><i id="gB" style="background:#f6efe9"></i></div><output id="gBv">-</output></div>
+    </div>
+    <p class="note">Synthetic patients generated in your browser (a biomarker that differs by group, two other features, labels with different base rates). Not the report's dataset: the 70–95% figure above is from the report.</p>
+   </div>
+   <div class="panel" style="display:grid;gap:10px">
+    <h3 style="font-size:26px">The trade-off curve</h3>
+    <p class="small muted">Each dot is a model trained with a different λ. Moving left closes the gap; moving down costs accuracy. Your current model is the large dot.</p>
+    <div class="fig" style="min-height:360px"><svg id="curve" role="img" aria-label="Balanced accuracy against selection-rate gap for different penalty strengths"></svg></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap" style="display:grid;gap:40px">
+  <div class="split rise"><h2>How it works</h2>
+   <ul class="points">
+    <li><b>The penalty.</b> Ordinary logistic loss plus λ times the squared gap between the groups' average predicted scores. Because it uses soft scores rather than hard decisions, it is differentiable, so I derived the analytic gradient and trained with L-BFGS-B.</li>
+    <li><b>Switchable.</b> The same penalty targets demographic parity, equal opportunity or equalized odds, by choosing which patients the gap is measured over.</li>
+    <li><b>No sensitive attribute at prediction time.</b> The model sees only clinical features, so it can be deployed where collecting the attribute is not allowed.</li>
+    <li><b>Honest evaluation.</b> Stratified four-way splits, three seeds, hyperparameters frozen before touching the test set, and my metric code checked against Fairlearn's MetricFrame until they matched exactly.</li>
+    <li><b>The surprise.</b> Auditing the weights showed the model quietly leaning on proxy features: sex-correlated biomarkers. Fair-looking numbers can hide unfair logic, which is why I check both.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band"><div class="wrap"><a class="next" href="tsp.html"><span class="muted">Next project</span><h2>Genetic algorithm →</h2></a></div></section>
+<section class="band contact" id="contact"><div class="wrap"><h2>Let's talk Summer 2027.</h2><div style="display:grid;gap:14px"><p class="mail" id="mail">kv23cr@brocku.ca</p><div class="row"><button class="btn" id="copyMail">Copy email</button><a class="btn" href="https://www.linkedin.com/in/meet-sagar040905/">LinkedIn</a><a class="btn" href="../resume.pdf">Resume</a></div></div></div></section>
+<footer class="band"><div class="wrap"><span>© 2026 Meet Sagar</span><a href="../index.html">Back to home</a></div></footer>
+<script src="../js/site.js"></script>
+<script>
+{
+  // ---- synthetic data (seeded, so every visitor sees the same patients) ----
+  let seed = 42; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-12)) * Math.cos(2 * Math.PI * rnd());
+  const sig = z => 1 / (1 + Math.exp(-z));
+  function make(n) {
+    const X = [], y = [], a = [];
+    for (let i = 0; i < n; i++) {
+      const g = rnd() < 0.5 ? 1 : 0, x1 = gauss() + 1.1 * g, x2 = gauss(), x3 = gauss() + 0.4 * x2;
+      const p = sig(1.4 * x1 + 0.9 * x2 - 0.6 * x3 - 0.9 + 0.3 * g);
+      X.push([1, x1, x2, x3]); y.push(rnd() < p ? 1 : 0); a.push(g);
+    }
+    return {X, y, a};
+  }
+  const train = make(2400), test = make(2400);
+
+  // ---- Soft-gap penalised logistic regression, full-batch gradient descent ----
+  function fit(lam) {
+    const {X, y, a} = train, n = X.length, d = 4; let w = [0, 0, 0, 0];
+    const n1 = a.reduce((s, v) => s + v, 0), n0 = n - n1;
+    for (let it = 0; it < 450; it++) {
+      const g = [0, 0, 0, 0], s1 = [0, 0, 0, 0], s0 = [0, 0, 0, 0]; let m1 = 0, m0 = 0;
+      for (let i = 0; i < n; i++) {
+        const xi = X[i]; let z = 0; for (let k = 0; k < d; k++) z += w[k] * xi[k];
+        const p = sig(z), e = p - y[i], q = p * (1 - p);
+        for (let k = 0; k < d; k++) { g[k] += e * xi[k] / n; (a[i] ? s1 : s0)[k] += q * xi[k]; }
+        if (a[i]) m1 += p; else m0 += p;
+      }
+      const gap = m1 / n1 - m0 / n0;
+      for (let k = 0; k < d; k++) w[k] -= 0.8 * (g[k] + 2 * lam * gap * (s1[k] / n1 - s0[k] / n0));
+    }
+    return w;
+  }
+  function score(w) {
+    const {X, y, a} = test; const c = {tp: 0, fn: 0, tn: 0, fp: 0}, sel = [0, 0], cnt = [0, 0], tp = [0, 0], pos = [0, 0];
+    X.forEach((xi, i) => {
+      const yh = sig(w[0] + w[1] * xi[1] + w[2] * xi[2] + w[3] * xi[3]) >= 0.5 ? 1 : 0;
+      if (y[i]) yh ? c.tp++ : c.fn++; else yh ? c.fp++ : c.tn++;
+      cnt[a[i]]++; sel[a[i]] += yh; if (y[i]) { pos[a[i]]++; tp[a[i]] += yh; }
+    });
+    const bacc = (c.tp / (c.tp + c.fn) + c.tn / (c.tn + c.fp)) / 2;
+    const rA = sel[1] / cnt[1], rB = sel[0] / cnt[0];
+    return {bacc, dp: Math.abs(rA - rB), eo: Math.abs(tp[1] / pos[1] - tp[0] / pos[0]), rA, rB};
+  }
+
+  // ---- trade-off curve, computed once ----
+  const LAMS = [0, 0.25, 0.5, 1, 1.5, 2, 3, 4, 5, 6];
+  const curve = LAMS.map(l => ({l, ...score(fit(l))}));
+  const svg = document.getElementById('curve'); let cur = curve[0];
+  const pct = v => (v * 100).toFixed(1) + '%';
+  const draw = () => {
+    const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+    const L = 52, R = 18, T = 16, B = 42;
+    const xs = curve.map(p => p.dp).concat(cur.dp), ys = curve.map(p => p.bacc).concat(cur.bacc);
+    const x0 = 0, x1 = Math.max(...xs) * 1.08, y0 = Math.min(...ys) - 0.01, y1 = Math.max(...ys) + 0.01;
+    const X = v => L + (v - x0) / (x1 - x0) * (W - L - R), Y = v => H - B - (v - y0) / (y1 - y0) * (H - T - B);
+    let s = '';
+    for (let k = 0; k <= 4; k++) { const v = y0 + (y1 - y0) * k / 4; s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2e2522"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${pct(v)}</text>`; }
+    for (let k = 0; k <= 4; k++) { const v = x1 * k / 4; if (W < 520 && k % 2) continue; s += `<text x="${X(v)}" y="${H - B + 20}" text-anchor="middle">${pct(v)}</text>`; }
+    s += `<text x="${W - R}" y="${H - 6}" text-anchor="end">Selection-rate gap between groups →</text><text x="${L}" y="${T - 2}">Balanced accuracy</text>`;
+    s += `<path d="${curve.map((p, i) => (i ? 'L' : 'M') + X(p.dp) + ',' + Y(p.bacc)).join('')}" fill="none" stroke="#b3a79f" stroke-width="2" stroke-dasharray="4 5"/>`;
+    s += curve.map(p => `<circle cx="${X(p.dp)}" cy="${Y(p.bacc)}" r="5" fill="#f6efe9"/>`).join('');
+    s += `<circle cx="${X(cur.dp)}" cy="${Y(cur.bacc)}" r="12" fill="#ff4a1c" stroke="#0e0c0b" stroke-width="3"/>`;
+    svg.innerHTML = s;
+  };
+  const curveObs = new ResizeObserver(draw); curveObs.observe(svg);
+
+  const $ = id => document.getElementById(id), lam = $('lam');
+  function update() {
+    const l = +lam.value; $('lamOut').textContent = l.toFixed(2);
+    cur = {l, ...score(fit(l))};
+    $('mAcc').textContent = pct(cur.bacc); $('mDP').textContent = pct(cur.dp); $('mEO').textContent = pct(cur.eo);
+    $('gA').style.width = pct(cur.rA); $('gAv').textContent = pct(cur.rA); $('gB').style.width = pct(cur.rB); $('gBv').textContent = pct(cur.rB);
+    draw();
+  }
+  let t; lam.addEventListener('input', () => { clearTimeout(t); t = setTimeout(update, 60); });
+  document.querySelectorAll('.presets button').forEach(b => b.addEventListener('click', () => { lam.value = b.dataset.l; update(); }));
+  update();
+}
+</script>
+</body>
+</html>
