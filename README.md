@@ -3,7 +3,7 @@
 A static, multi-page site. Plain HTML, CSS and JavaScript with no build step, so it runs on GitHub Pages as-is.
 
 ```
-index.html             Home: photo hero, 3D self-playing Connect 6 board, scroll story, project rail
+index.html             Home: animated hero (agent + shield), 3D self-playing Connect 6 board, scroll story, project rail
 about.html             Experience, education, skills, availability
 connect6.html          Playable Connect 6 board + how the RL agents learn
 prompt-injection.html  Attack lab + results (reads pi-data.js)
@@ -15,7 +15,6 @@ site.js                Copy-email button, rail arrows, particle sphere
 c6.js                  Connect 6 rules + heuristic agent + 2D board
 hero3d.js              three.js 3D board on the home page
 pi-data.js             Your prompt-injection numbers and examples
-meet.webp              Your photo
 resume.pdf             Linked from every "Resume" button
 ```
 All files sit at the top level (no folders), so uploading to GitHub is just drag, drop, commit.
